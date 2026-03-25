@@ -7,6 +7,8 @@
   "license": "UNLICENSED",
   "scripts": {
     "cp:env": "cp .env.example .env.development",
+    "db:up": "docker-compose -f docker-compose.dev.yml up -d postgres",
+    "db:down": "docker-compose -f docker-compose.dev.yml stop postgres",
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "STAGE=development nest start",
@@ -26,6 +28,7 @@
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/swagger": "^11.2.6",
+    "pg": "^8.20.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
     "zod": "^4.3.6"

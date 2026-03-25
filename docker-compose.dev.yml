@@ -1,0 +1,13 @@
+version: "3"
+
+services:
+  postgres:
+    image: "postgres"
+    container_name: "auth_template_postgres"
+    environment:
+      POSTGRES_DB: "template"
+      POSTGRES_USER: "templateUser"
+      POSTGRES_PASSWORD: "templateUserPass"
+      ALLOW_IP_RANGE: "0.0.0.0/0"
+    ports:
+      - "5432:5432"
