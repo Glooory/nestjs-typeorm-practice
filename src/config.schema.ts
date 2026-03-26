@@ -4,11 +4,12 @@ import z from "zod";
 
 export const configSchema = z.object({
   STAGE: z.enum(["development", "staging", "production"]),
-  PORT: z.coerce.number().optional().default(8080),
-  DB_HOST: z.string(),
-  DB_PORT: z.coerce.number().optional().default(5432),
-  DB_NAME: z.string(),
-  DB_PASSWORD: z.string(),
+  PORT: z.coerce.number().optional().default(3001),
+  POSTGRES_HOST: z.string(),
+  POSTGRES_PORT: z.coerce.number().optional().default(5432),
+  POSTGRES_DB: z.string(),
+  POSTGRES_USER: z.string(),
+  POSTGRES_PASSWORD: z.string(),
 });
 
 export type ConfigSchema = z.infer<typeof configSchema>;

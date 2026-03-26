@@ -17,7 +17,7 @@ async function bootstrap() {
   SwaggerModule.setup("api", app, documentFactory);
 
   const configService: IConfigService = app.get(ConfigService);
-  await app.listen(configService.get("PORT") ?? 3000);
+  await app.listen(configService.get("PORT") ?? 3001, "0.0.0.0");
 }
 
 bootstrap();

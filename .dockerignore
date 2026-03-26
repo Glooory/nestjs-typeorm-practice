@@ -1,0 +1,13 @@
+.git
+.gitignore
+node_modules
+dist
+coverage
+*.log
+*.md
+.env*
+!.env.example
+docker-compose*.yml
+dockerfile*
+.eslintrc*
+eslint.config*
