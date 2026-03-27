@@ -4,8 +4,8 @@ import { TypeOrmModule } from "@nestjs/typeorm";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
 import { AuthModule } from "./auth/auth.module";
-import { getEnvFilePath } from "./config/environment";
 import { IConfigService, validateConfig } from "./config.schema";
+import { getEnvFilePath } from "./config/environment";
 import { createTypeOrmOptions } from "./database/typeorm.config";
 import { UsersModule } from "./users/users.module";
 

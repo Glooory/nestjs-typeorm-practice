@@ -1,0 +1,6 @@
+name: dev
+variables:
+  - name: baseUrlWithoutPath
+    value: http://localhost:3001
+  - name: baseUrl
+    value: http://localhost:3001/api/v1
