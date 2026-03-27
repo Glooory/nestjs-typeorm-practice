@@ -1,41 +1,32 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { TypeOrmModule } from "@nestjs/typeorm";
-import { DataSource } from "typeorm";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
 import { AuthModule } from "./auth/auth.module";
+import { getEnvFilePath } from "./config/environment";
 import { IConfigService, validateConfig } from "./config.schema";
+import { createTypeOrmOptions } from "./database/typeorm.config";
 import { UsersModule } from "./users/users.module";
-
-const isProduction = process.env.STAGE === "production";
 
 @Module({
   imports: [
     ConfigModule.forRoot({
-      envFilePath: `.env.${process.env.STAGE}`,
+      isGlobal: true,
+      envFilePath: getEnvFilePath(),
       validate: validateConfig,
     }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (configService: IConfigService) => {
-        return {
-          type: "postgres",
-          name: "defaultDB",
-          host: configService.get("POSTGRES_HOST"),
-          port: configService.get("POSTGRES_PORT"),
-          database: configService.get("POSTGRES_DB"),
-          username: configService.get("POSTGRES_USER"),
-          password: configService.get("POSTGRES_PASSWORD"),
-          autoLoadEntities: true,
-          synchronize: !isProduction,
-        };
-      },
-      dataSourceFactory: async (options) => {
-        const dataSource = await new DataSource(options!).initialize();
-        return dataSource;
-      },
+      useFactory: (configService: IConfigService) =>
+        createTypeOrmOptions({
+          POSTGRES_HOST: configService.getOrThrow("POSTGRES_HOST"),
+          POSTGRES_PORT: configService.getOrThrow("POSTGRES_PORT"),
+          POSTGRES_DB: configService.getOrThrow("POSTGRES_DB"),
+          POSTGRES_USER: configService.getOrThrow("POSTGRES_USER"),
+          POSTGRES_PASSWORD: configService.getOrThrow("POSTGRES_PASSWORD"),
+        }),
     }),
     UsersModule,
     AuthModule,

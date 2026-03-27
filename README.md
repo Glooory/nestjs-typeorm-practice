@@ -29,20 +29,66 @@
 
 ```bash
 $ npm install
+$ npm run cp:env:dev
 ```
 
-## Compile and run the project
+## Development
 
 ```bash
-# development
-$ npm run start
+# start app + database
+$ npm run dev:up
 
-# watch mode
-$ npm run start:dev
+# generate a migration from a one-off app container
+$ docker compose -f docker-compose.dev.yml up -d postgres
+$ docker compose -f docker-compose.dev.yml run --rm backend npm run migration:generate --name=CreateUsers
 
-# production mode
-$ npm run start:prod
+# apply pending migrations
+$ docker compose -f docker-compose.dev.yml run --rm backend npm run migration:run
+
+# revert the last migration
+$ docker compose -f docker-compose.dev.yml run --rm backend npm run migration:revert
+
+# stop the stack
+$ npm run dev:down
 ```
+
+The development workflow keeps the database in Docker and runs migration
+commands from the same container image and network as the app. That avoids
+host-vs-container hostname drift.
+
+## Production
+
+For real deployments, prefer a managed Postgres instance over running the
+database in the same stack. The production compose file in this repo is a
+self-hosted example.
+
+```bash
+# create the production env file once
+$ npm run cp:env:prod
+
+# build the production image
+$ docker compose -f docker-compose.prod.yml build
+
+# start the database first when using the local self-hosted example
+$ docker compose -f docker-compose.prod.yml up -d postgres
+
+# run migrations as a one-off job before starting the app
+$ docker compose -f docker-compose.prod.yml run --rm backend npm run migration:run:prod
+
+# start the app
+$ docker compose -f docker-compose.prod.yml up -d backend
+```
+
+Use `docker compose ... run --rm backend ...` for operational jobs such as
+migrations. Avoid `docker exec` into a long-running app container as the normal
+deployment process.
+
+## Configuration
+
+- Keep real `.env.*` files out of git.
+- Commit example files only.
+- Use environment-specific values for each stage.
+- Keep `synchronize` disabled and use explicit migrations instead.
 
 ## Run tests
 
