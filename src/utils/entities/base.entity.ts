@@ -1,10 +1,12 @@
 import {
   CreateDateColumn,
+  Entity,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from "typeorm";
 
-export class DefaultEntity {
+@Entity()
+export class BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
