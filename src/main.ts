@@ -1,4 +1,4 @@
-import { RequestMethod } from "@nestjs/common";
+import { RequestMethod, VersioningType } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
@@ -17,8 +17,12 @@ async function bootstrap() {
     SwaggerModule.createDocument(app, documentConfig);
   SwaggerModule.setup("api", app, documentFactory);
 
-  app.setGlobalPrefix("api/v1", {
+  app.setGlobalPrefix("api", {
     exclude: [{ path: "health", method: RequestMethod.GET }],
+  });
+  app.enableVersioning({
+    type: VersioningType.URI,
+    defaultVersion: "1",
   });
   const configService: IConfigService = app.get(ConfigService);
   await app.listen(configService.get("PORT") ?? 3001, "0.0.0.0");
