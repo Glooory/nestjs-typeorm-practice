@@ -7,6 +7,7 @@ import { AuthModule } from "./auth/auth.module";
 import { IConfigService, validateConfig } from "./config.schema";
 import { getEnvFilePath } from "./config/environment";
 import { createTypeOrmOptions } from "./database/typeorm.config";
+import { UsersModule } from "./users/users.module";
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { createTypeOrmOptions } from "./database/typeorm.config";
         }),
     }),
     AuthModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
