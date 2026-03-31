@@ -1,5 +1,5 @@
 info:
-  name: Get Current User Profile
+  name: Get Me
   type: http
   seq: 1
 
