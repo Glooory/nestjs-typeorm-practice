@@ -1,16 +1,19 @@
-import { Body, Controller, Post, Version } from "@nestjs/common";
+import { Body, Controller, Post, UseGuards, Version } from "@nestjs/common";
+import { GetUser } from "src/users/get-user.decorator";
+import { User } from "src/users/user.entity";
 import { CreateUserDto } from "../users/dto/create-user.dto";
 import { AuthService } from "./auth.service";
-import { AuthCredentialsDto } from "./dto/auth-credentials.dto";
+import { LocalAuthGuard } from "./local-auth.guard";
 
 @Controller("auth")
 export class AuthController {
   constructor(private authService: AuthService) {}
 
   @Version("1")
+  @UseGuards(LocalAuthGuard)
   @Post("/signin")
-  singIn(@Body() authCredentialsDto: AuthCredentialsDto) {
-    return this.authService.signIn(authCredentialsDto);
+  singIn(@GetUser() user: User) {
+    return this.authService.signIn(user);
   }
 
   @Version("1")

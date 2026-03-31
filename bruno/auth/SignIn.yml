@@ -10,10 +10,18 @@ http:
     type: json
     data: |-
       {
-        "email": "abdc@example.com",
+        "email": "abc@example.com",
         "password": "Password1234"
       }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const token = res.body.accessToken;
+
+        bru.setEnvVar("authToken", token);
 
 settings:
   encodeUrl: true

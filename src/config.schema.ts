@@ -5,6 +5,7 @@ import z from "zod";
 export const configSchema = z.object({
   STAGE: z.enum(["development", "staging", "production"]),
   PORT: z.coerce.number().optional().default(3001),
+  JWT_SECRET: z.string(),
   POSTGRES_HOST: z.string(),
   POSTGRES_PORT: z.coerce.number().optional().default(5432),
   POSTGRES_DB: z.string(),
