@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseIntPipe,
@@ -45,5 +46,11 @@ export class TasksController {
     @GetUser() user: User,
   ) {
     return this.tasksService.updateTask(id, updateTaskDto, user);
+  }
+
+  @Version("1")
+  @Delete("/:id")
+  deleteTask(@Param("id", ParseIntPipe) id: number, @GetUser() user: User) {
+    return this.tasksService.deleteTask(id, user);
   }
 }

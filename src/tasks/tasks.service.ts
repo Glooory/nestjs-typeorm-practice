@@ -28,4 +28,10 @@ export class TasksService {
 
     return this.tasksRepository.save(task);
   }
+
+  async deleteTask(id: number, user: User) {
+    const task = await this.getTask(id, user);
+
+    await this.tasksRepository.delete(task);
+  }
 }
