@@ -1,6 +1,7 @@
 import * as bcrypt from "bcrypt";
 import { Exclude } from "class-transformer";
-import { BeforeInsert, Column, Entity } from "typeorm";
+import { Task } from "src/tasks/task.entity";
+import { BeforeInsert, Column, Entity, OneToMany } from "typeorm";
 import { BaseEntity } from "./../utils/entities/base.entity";
 
 @Entity("users")
@@ -18,6 +19,9 @@ export class User extends BaseEntity {
     toPlainOnly: true,
   })
   password: string;
+
+  @OneToMany((type) => Task, (task) => task.user, { eager: false })
+  tasks: Task[];
 
   @BeforeInsert()
   async beforeInsert() {

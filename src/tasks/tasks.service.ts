@@ -1,0 +1,31 @@
+import { Injectable } from "@nestjs/common";
+import { User } from "src/users/user.entity";
+import { CreateTaskDto } from "./dto/create-task.dto";
+import { UpdateTaskDto } from "./dto/update-task.dto";
+import { Task } from "./task.entity";
+import { TasksRepository } from "./tasks.repository";
+
+@Injectable()
+export class TasksService {
+  constructor(private tasksRepository: TasksRepository) {}
+
+  async createTask(createTaskDto: CreateTaskDto, user: User) {
+    return this.tasksRepository.createTask(createTaskDto, user);
+  }
+
+  async getTasks(user: User): Promise<Task[]> {
+    return this.tasksRepository.getTasks(user);
+  }
+
+  async getTask(id: number, user: User) {
+    return this.tasksRepository.getTask(id, user);
+  }
+
+  async updateTask(id: number, updateTaskDto: UpdateTaskDto, user: User) {
+    const task = await this.getTask(id, user);
+
+    Object.assign(task, updateTaskDto);
+
+    return this.tasksRepository.save(task);
+  }
+}
