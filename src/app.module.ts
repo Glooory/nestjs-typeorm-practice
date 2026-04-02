@@ -8,6 +8,7 @@ import { IConfigService, validateConfig } from "./config.schema";
 import { getEnvFilePath } from "./config/environment";
 import { createTypeOrmOptions } from "./database/typeorm.config";
 import { TasksModule } from "./tasks/tasks.module";
+import { TeamsModule } from "./teams/teams.module";
 import { UsersModule } from "./users/users.module";
 
 @Module({
@@ -32,6 +33,7 @@ import { UsersModule } from "./users/users.module";
     AuthModule,
     UsersModule,
     TasksModule,
+    TeamsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

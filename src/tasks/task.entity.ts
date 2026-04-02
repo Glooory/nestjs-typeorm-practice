@@ -17,7 +17,7 @@ export class Task extends BaseEntity {
   status: TaskStatus;
 
   @Exclude({ toPlainOnly: true })
-  @ManyToOne((type) => User, (user) => user.tasks, { eager: false })
+  @ManyToOne((type) => User, { eager: false })
   @ApiHideProperty()
   user: User;
 }
