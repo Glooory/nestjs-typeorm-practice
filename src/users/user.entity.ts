@@ -1,3 +1,4 @@
+import { ApiHideProperty } from "@nestjs/swagger";
 import * as bcrypt from "bcrypt";
 import { Exclude } from "class-transformer";
 import { Task } from "src/tasks/task.entity";
@@ -18,9 +19,11 @@ export class User extends BaseEntity {
   @Exclude({
     toPlainOnly: true,
   })
+  @ApiHideProperty()
   password: string;
 
   @OneToMany((type) => Task, (task) => task.user, { eager: false })
+  @ApiHideProperty()
   tasks: Task[];
 
   @BeforeInsert()

@@ -4,7 +4,7 @@ import {
   Logger,
   NotFoundException,
 } from "@nestjs/common";
-import { isNil } from "lodash-es";
+import { isNil } from "lodash";
 import { User } from "src/users/user.entity";
 import { Brackets, DataSource, Repository } from "typeorm";
 import { CreateTaskDto } from "./dto/create-task.dto";

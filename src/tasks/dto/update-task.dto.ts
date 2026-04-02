@@ -1,25 +1,4 @@
-import {
-  IsEnum,
-  IsOptional,
-  IsString,
-  MaxLength,
-  MinLength,
-} from "class-validator";
-import { TaskStatus } from "../task.status";
+import { PartialType } from "@nestjs/swagger";
+import { CreateTaskDto } from "./create-task.dto";
 
-export class UpdateTaskDto {
-  @IsOptional()
-  @IsString()
-  @MinLength(1)
-  @MaxLength(20)
-  title: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(100)
-  content: string;
-
-  @IsOptional()
-  @IsEnum(TaskStatus)
-  status?: TaskStatus;
-}
+export class UpdateTaskDto extends PartialType(CreateTaskDto) {}

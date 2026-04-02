@@ -18,6 +18,7 @@ async function bootstrap() {
     .setTitle("TypeORM Auth Template")
     .setDescription("Nestjs TypeORM AUth Template")
     .setVersion("1.0")
+    .addBearerAuth()
     .build();
   const documentFactory = () =>
     SwaggerModule.createDocument(app, documentConfig);

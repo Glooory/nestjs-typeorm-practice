@@ -1,3 +1,4 @@
+import { ApiHideProperty } from "@nestjs/swagger";
 import { Exclude } from "class-transformer";
 import { User } from "src/users/user.entity";
 import { BaseEntity } from "src/utils/entities/base.entity";
@@ -17,5 +18,6 @@ export class Task extends BaseEntity {
 
   @Exclude({ toPlainOnly: true })
   @ManyToOne((type) => User, (user) => user.tasks, { eager: false })
+  @ApiHideProperty()
   user: User;
 }
