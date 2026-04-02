@@ -1,15 +1,12 @@
 import { Controller, Get, Version, VERSION_NEUTRAL } from "@nestjs/common";
 import { AppService } from "./app.service";
+import { SkipJwtAuth } from "./auth/skip-jwt-auth.decrator";
 
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
-  }
-
+  @SkipJwtAuth()
   @Version(VERSION_NEUTRAL)
   @Get("health")
   getHealth() {
