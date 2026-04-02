@@ -7,12 +7,14 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Query,
   Version,
 } from "@nestjs/common";
 import { NotEmptyPipe } from "src/pipes/not-empty.pipe";
 import { GetUser } from "src/users/get-user.decorator";
 import { User } from "src/users/user.entity";
 import { CreateTaskDto } from "./dto/create-task.dto";
+import { FilterTaskDto } from "./dto/filter-task.dto";
 import { UpdateTaskDto } from "./dto/update-task.dto";
 import { TasksService } from "./tasks.service";
 
@@ -22,8 +24,8 @@ export class TasksController {
 
   @Version("1")
   @Get()
-  getTasks(@GetUser() user: User) {
-    return this.tasksService.getTasks(user);
+  getTasks(@GetUser() user: User, @Query() filterTaskDto: FilterTaskDto) {
+    return this.tasksService.getTasks(user, filterTaskDto);
   }
 
   @Version("1")

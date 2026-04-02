@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { User } from "src/users/user.entity";
 import { CreateTaskDto } from "./dto/create-task.dto";
+import { FilterTaskDto } from "./dto/filter-task.dto";
 import { UpdateTaskDto } from "./dto/update-task.dto";
 import { Task } from "./task.entity";
 import { TasksRepository } from "./tasks.repository";
@@ -13,8 +14,8 @@ export class TasksService {
     return this.tasksRepository.createTask(createTaskDto, user);
   }
 
-  async getTasks(user: User): Promise<Task[]> {
-    return this.tasksRepository.getTasks(user);
+  async getTasks(user: User, filterTaskDto: FilterTaskDto): Promise<Task[]> {
+    return this.tasksRepository.getTasks(user, filterTaskDto);
   }
 
   async getTask(id: number, user: User) {
