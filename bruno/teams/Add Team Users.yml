@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "users": []
+        "users": [1,3,2]
       }
   auth: inherit
 

@@ -8,6 +8,11 @@ http:
   url: "{{baseUrl}}/teams/{{teamId}}"
   auth: inherit
 
+runtime:
+  variables:
+    - name: teamId
+      value: "1"
+
 settings:
   encodeUrl: true
   timeout: 0

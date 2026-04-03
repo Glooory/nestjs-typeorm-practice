@@ -1,0 +1,26 @@
+info:
+  name: Delete Team Users
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/teams/{{teamId}}/users"
+  body:
+    type: json
+    data: |-
+      {
+        "users": [1]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: teamId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
