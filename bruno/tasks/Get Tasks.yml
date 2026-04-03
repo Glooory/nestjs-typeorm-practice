@@ -5,7 +5,14 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/tasks"
+  url: "{{baseUrl}}/tasks?keyword=all&status=1"
+  params:
+    - name: keyword
+      value: all
+      type: query
+    - name: status
+      value: "1"
+      type: query
   auth: inherit
 
 settings:

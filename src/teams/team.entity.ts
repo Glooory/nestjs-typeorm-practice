@@ -5,7 +5,7 @@ import { Column, Entity, JoinTable, ManyToMany } from "typeorm";
 @Entity("teams")
 export class Team extends BaseEntity {
   @Column({
-    type: "char",
+    type: "varchar",
     length: 100,
     unique: true,
   })
