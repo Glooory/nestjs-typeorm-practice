@@ -1,0 +1,26 @@
+info:
+  name: Add Team Users
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/teams/{{teamId}}/users"
+  body:
+    type: json
+    data: |-
+      {
+        "users": []
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: teamId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,20 @@
+info:
+  name: Get Team Users
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{baseUrl}}/teams/{{teamId}}/users"
+  auth: inherit
+
+runtime:
+  variables:
+    - name: teamId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
