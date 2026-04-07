@@ -1,6 +1,6 @@
-import { BadRequestException, Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { User } from "src/users/user.entity";
-import { isBefore } from "src/utils/date";
+import { validateStartAndEndAt } from "src/utils/date";
 import { DataSource, Repository } from "typeorm";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { Project } from "./project.entity";
@@ -14,9 +14,7 @@ export class ProjectsRepository extends Repository<Project> {
   async createProject(createProjectDto: CreateProjectDto, user: User) {
     const { name, startAt, endAt, members = [], teams = [] } = createProjectDto;
 
-    if (startAt && endAt && !isBefore(startAt, endAt)) {
-      throw new BadRequestException(`Start date is after end date`);
-    }
+    validateStartAndEndAt(startAt, endAt);
 
     const project = this.create({
       name,
@@ -30,5 +28,15 @@ export class ProjectsRepository extends Repository<Project> {
     const newProject = await this.save(project);
 
     return newProject;
+  }
+
+  async findOneById(id: number): Promise<Project> {
+    const project = await this.findOne({ where: { id } });
+
+    if (!project) {
+      throw new NotFoundException();
+    }
+
+    return project;
   }
 }

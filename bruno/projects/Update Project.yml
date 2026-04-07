@@ -1,0 +1,26 @@
+info:
+  name: Update Project
+  type: http
+  seq: 3
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/projects/{{projectId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "endAt": "2011-12-03"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: projectId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
