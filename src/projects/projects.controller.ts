@@ -68,4 +68,28 @@ export class ProjectsController {
   ) {
     return this.projectsService.deleteMembers(id, modifyProjectMembersDto);
   }
+
+  @Version("1")
+  @Get("/:id/teams")
+  async getTeams(@Param("id", ParseIntPipe) id: number) {
+    return this.projectsService.getTeams(id);
+  }
+
+  @Version("1")
+  @Post("/:id/teams")
+  async addTeams(
+    @Param("id", ParseIntPipe) id: number,
+    @Body(NotEmptyPipe) modifyProjectMemberDto: ModifyProjectMembersDto,
+  ) {
+    return this.projectsService.addTeams(id, modifyProjectMemberDto);
+  }
+
+  @Version("1")
+  @Delete("/:id/teams")
+  async deleteTeams(
+    @Param("id", ParseIntPipe) id: number,
+    @Body(NotEmptyPipe) modifyProjectMemberDto: ModifyProjectMembersDto,
+  ) {
+    return this.projectsService.deleteTeams(id, modifyProjectMemberDto);
+  }
 }

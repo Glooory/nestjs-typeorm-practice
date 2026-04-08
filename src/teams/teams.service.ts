@@ -1,17 +1,14 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
-import { InjectRepository } from "@nestjs/typeorm";
 import { partition } from "lodash";
-import { Repository } from "typeorm";
 import { CreateTeamDto } from "./dto/create-team.dto";
 import { FilterTeamDto } from "./dto/filter-team.dto";
 import { ModifyTeamUsersDto } from "./dto/modify-team-users.dto";
 import { Team } from "./team.entity";
+import { TeamsRepository } from "./teams.repository";
 
 @Injectable()
 export class TeamsService {
-  constructor(
-    @InjectRepository(Team) private teamsRepository: Repository<Team>,
-  ) {}
+  constructor(private teamsRepository: TeamsRepository) {}
 
   async createTeam(createTeamDto: CreateTeamDto) {
     const { name } = createTeamDto;

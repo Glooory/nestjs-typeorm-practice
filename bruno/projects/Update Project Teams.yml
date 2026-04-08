@@ -1,0 +1,26 @@
+info:
+  name: Update Project Teams
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{baseUrl}}/projects/{{projectId}}/teams"
+  body:
+    type: json
+    data: |-
+      {
+        "ids": [1,2,4]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: projectId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

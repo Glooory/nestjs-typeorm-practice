@@ -1,0 +1,26 @@
+info:
+  name: Delete Project Teams
+  type: http
+  seq: 9
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/projects/{{projectId}}/teams"
+  body:
+    type: json
+    data: |-
+      {
+        "ids": [2]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: projectId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
