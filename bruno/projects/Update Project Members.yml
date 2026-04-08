@@ -1,0 +1,26 @@
+info:
+  name: Update Project Members
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/projects/{{projectId}}/members"
+  body:
+    type: json
+    data: |-
+      {
+        "ids": [1,2,4]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: projectId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

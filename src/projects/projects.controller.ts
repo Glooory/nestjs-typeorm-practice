@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseIntPipe,
@@ -12,6 +13,7 @@ import { NotEmptyPipe } from "src/pipes/not-empty.pipe";
 import { GetUser } from "src/users/get-user.decorator";
 import { User } from "src/users/user.entity";
 import { CreateProjectDto } from "./dto/create-project.dto";
+import { ModifyProjectMembersDto } from "./dto/modify-project-members.dto";
 import { UpdateProjectDto } from "./dto/update-project.dto";
 import { ProjectsService } from "./projects.service";
 
@@ -41,5 +43,29 @@ export class ProjectsController {
     @Body(NotEmptyPipe) updateProjectDto: UpdateProjectDto,
   ) {
     return this.projectsService.updateProject(id, updateProjectDto);
+  }
+
+  @Version("1")
+  @Get("/:id/members")
+  async getMembers(@Param("id", ParseIntPipe) id: number) {
+    return this.projectsService.getMembers(id);
+  }
+
+  @Version("1")
+  @Post("/:id/members")
+  async addMembers(
+    @Param("id", ParseIntPipe) id: number,
+    @Body(NotEmptyPipe) modifyProjectMemberDto: ModifyProjectMembersDto,
+  ) {
+    return this.projectsService.addMembers(id, modifyProjectMemberDto);
+  }
+
+  @Version("1")
+  @Delete("/:id/users")
+  async deleteMember(
+    @Param("id", ParseIntPipe) id: number,
+    @Body(NotEmptyPipe) modifyProjectMembersDto: ModifyProjectMembersDto,
+  ) {
+    return this.projectsService.deleteMembers(id, modifyProjectMembersDto);
   }
 }

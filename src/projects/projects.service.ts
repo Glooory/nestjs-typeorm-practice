@@ -1,14 +1,19 @@
 import { Injectable } from "@nestjs/common";
 import { User } from "src/users/user.entity";
+import { UsersRepository } from "src/users/users.repository";
 import { validateStartAndEndAt } from "src/utils/date";
 import { CreateProjectDto } from "./dto/create-project.dto";
+import { ModifyProjectMembersDto } from "./dto/modify-project-members.dto";
 import { UpdateProjectDto } from "./dto/update-project.dto";
 import { Project } from "./project.entity";
 import { ProjectsRepository } from "./projects.repository";
 
 @Injectable()
 export class ProjectsService {
-  constructor(private projectsRepository: ProjectsRepository) {}
+  constructor(
+    private projectsRepository: ProjectsRepository,
+    private usersRepository: UsersRepository,
+  ) {}
 
   async getProjects(): Promise<Project[]> {
     return this.projectsRepository.find();
@@ -35,5 +40,49 @@ export class ProjectsService {
     });
 
     return project;
+  }
+
+  async getMembers(id: number): Promise<User[]> {
+    const project = await this.projectsRepository.findOneById(id, ["members"]);
+    return project.members;
+  }
+
+  async addMembers(
+    id: number,
+    modifyProjectMembersDto: ModifyProjectMembersDto,
+  ) {
+    const { ids } = modifyProjectMembersDto;
+
+    const project = await this.projectsRepository.findOneById(id, ["members"]);
+
+    await this.usersRepository.checkIfUserExists(ids);
+
+    const userIds = Array.from(
+      new Set([...project.members.map((m) => m.id), ...ids]),
+    );
+
+    await this.projectsRepository.save({
+      ...project,
+      members: userIds.map((id) => ({ id })),
+    });
+  }
+
+  async deleteMembers(
+    id: number,
+    modifyProjectMemberDto: ModifyProjectMembersDto,
+  ) {
+    const { ids } = modifyProjectMemberDto;
+
+    const project = await this.projectsRepository.findOneById(id, ["members"]);
+    const existingUserIds = project.members.map((m) => m.id);
+
+    await this.usersRepository.checkIfUserExists(ids);
+
+    const newUserIds = existingUserIds.filter((id) => !ids.includes(id));
+
+    await this.projectsRepository.save({
+      ...project,
+      members: newUserIds.map((id) => ({ id })),
+    });
   }
 }

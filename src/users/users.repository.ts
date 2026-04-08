@@ -5,7 +5,7 @@ import {
   Logger,
   NotFoundException,
 } from "@nestjs/common";
-import { DataSource, Repository } from "typeorm";
+import { DataSource, In, Repository } from "typeorm";
 import { CreateUserDto } from "./dto/create-user.dto";
 import { User } from "./user.entity";
 
@@ -40,5 +40,24 @@ export class UsersRepository extends Repository<User> {
       throw new NotFoundException(`User with email ${email} not found.`);
     }
     return user;
+  }
+
+  async checkIfUserExists(
+    ids: number[],
+    throwExceptionWhenNotFound = true,
+  ): Promise<[Array<number>, Array<number>]> {
+    if (ids.length < 1) return [[], []];
+
+    const existingUsers = await this.findBy({ id: In(ids) });
+    const existingUserIds = existingUsers.map((user) => user.id);
+    const missingIds = ids.filter((id) => !existingUserIds.includes(id));
+
+    if (missingIds.length > 0 && throwExceptionWhenNotFound) {
+      throw new NotFoundException(
+        `Users with id: ${missingIds.join(", ")} not exist.`,
+      );
+    }
+
+    return [existingUserIds, missingIds];
   }
 }

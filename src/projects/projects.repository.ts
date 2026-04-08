@@ -30,11 +30,11 @@ export class ProjectsRepository extends Repository<Project> {
     return newProject;
   }
 
-  async findOneById(id: number): Promise<Project> {
-    const project = await this.findOne({ where: { id } });
+  async findOneById(id: number, relations: string[] = []): Promise<Project> {
+    const project = await this.findOne({ where: { id }, relations });
 
     if (!project) {
-      throw new NotFoundException();
+      throw new NotFoundException(`Project with id: ${id} does not exist.`);
     }
 
     return project;
