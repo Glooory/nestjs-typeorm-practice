@@ -26,9 +26,9 @@ export class CreateProjectDto {
 
   @IsOptional()
   @ArrayNotEmpty()
-  members?: number[];
+  memberIds?: number[];
 
   @IsOptional()
   @ArrayNotEmpty()
-  teams?: number[];
+  teamIds?: number[];
 }

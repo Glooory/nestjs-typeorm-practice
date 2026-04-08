@@ -12,7 +12,13 @@ export class ProjectsRepository extends Repository<Project> {
   }
 
   async createProject(createProjectDto: CreateProjectDto, user: User) {
-    const { name, startAt, endAt, members = [], teams = [] } = createProjectDto;
+    const {
+      name,
+      startAt,
+      endAt,
+      memberIds = [],
+      teamIds = [],
+    } = createProjectDto;
 
     validateStartAndEndAt(startAt, endAt);
 
@@ -20,8 +26,8 @@ export class ProjectsRepository extends Repository<Project> {
       name,
       startAt,
       endAt,
-      members: members?.length > 0 ? members?.map((id) => ({ id })) : [],
-      teams: teams.length > 0 ? teams.map((id) => ({ id })) : [],
+      members: memberIds?.length > 0 ? memberIds?.map((id) => ({ id })) : [],
+      teams: teamIds.length > 0 ? teamIds.map((id) => ({ id })) : [],
       createdBy: user,
     });
 

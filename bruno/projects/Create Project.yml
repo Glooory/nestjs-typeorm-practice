@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "name": "The Alice Building 2"
+        "name": "The Grand Square"
       }
   auth: inherit
 

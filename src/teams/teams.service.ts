@@ -50,7 +50,10 @@ export class TeamsService {
   async addTeamUsers(id: number, addTeamUsersDto: ModifyTeamUsersDto) {
     const team = await this.getTeam(id, ["users"]);
     const newUserIds = Array.from(
-      new Set([...team.users.map((user) => user.id), ...addTeamUsersDto.users]),
+      new Set([
+        ...team.users.map((user) => user.id),
+        ...addTeamUsersDto.userIds,
+      ]),
     );
 
     const newTeam = await this.teamsRepository.save({
@@ -65,7 +68,7 @@ export class TeamsService {
     const team = await this.getTeam(id, ["users"]);
 
     const [userIdToDelete, noneExistUserId] = partition(
-      modifyTeamUsersDto.users,
+      modifyTeamUsersDto.userIds,
       (userId) => team.users.some((user) => user.id === userId),
     );
 
