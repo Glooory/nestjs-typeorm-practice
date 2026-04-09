@@ -15,8 +15,8 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   const documentConfig = new DocumentBuilder()
-    .setTitle("TypeORM Auth Template")
-    .setDescription("Nestjs TypeORM AUth Template")
+    .setTitle("Nestjs Typeorm Practice")
+    .setDescription("Nestjs Typeorm Practice")
     .setVersion("1.0")
     .addBearerAuth()
     .build();

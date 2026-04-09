@@ -1,7 +1,7 @@
 opencollection: 1.0.0
 
 info:
-  name: typeorm-auth-pt
+  name: nestjs-typeorm-practice
 config:
   proxy:
     inherit: true

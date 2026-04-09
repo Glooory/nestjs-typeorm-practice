@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: dockerfile.prod
-    container_name: auth_template_backend_prod
+    container_name: nestjs_typeorm_practice_backend_prod
     init: true
     restart: always
     env_file:
@@ -29,7 +29,7 @@ services:
 
   postgres:
     image: postgres:17-alpine
-    container_name: auth_template_postgres_prod
+    container_name: nestjs_typeorm_practice_postgres_prod
     restart: always
     env_file:
       - .env.production

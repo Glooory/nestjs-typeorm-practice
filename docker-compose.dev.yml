@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: dockerfile.dev
-    container_name: auth_template_backend_dev
+    container_name: nestjs_typeorm_practice_backend_dev
     init: true
     restart: unless-stopped
     stop_signal: SIGINT
@@ -35,7 +35,7 @@ services:
 
   postgres:
     image: postgres:17-alpine
-    container_name: auth_template_postgres_dev
+    container_name: nestjs_typeorm_practice_postgres_dev
     restart: unless-stopped
     env_file:
       - .env.development
