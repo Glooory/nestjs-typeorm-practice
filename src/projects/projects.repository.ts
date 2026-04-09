@@ -12,6 +12,21 @@ export class ProjectsRepository extends Repository<Project> {
     super(Project, dataSource.createEntityManager());
   }
 
+  getJunctionEntityNames(
+    relation: "members" | "teams",
+  ): [tableName: string, sourceCol: string, targetCol: string] {
+    const relationMetadata =
+      this.metadata.findRelationWithPropertyPath(relation);
+    const tableName = relationMetadata?.junctionEntityMetadata?.tableName || "";
+
+    const sourceCol =
+      relationMetadata?.junctionEntityMetadata?.columns[0].propertyName || "";
+    const targetCol =
+      relationMetadata?.junctionEntityMetadata?.columns[1].propertyName || "";
+
+    return [tableName, sourceCol, targetCol];
+  }
+
   async createProject(createProjectDto: CreateProjectDto, user: User) {
     const {
       name,

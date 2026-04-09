@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "teamIds": [2]
+        "ids": [4]
       }
   auth: inherit
 

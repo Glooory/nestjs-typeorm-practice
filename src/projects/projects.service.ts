@@ -56,18 +56,25 @@ export class ProjectsService {
   ) {
     const { ids } = modifyProjectMembersDto;
 
-    const project = await this.projectsRepository.findOneById(id, ["members"]);
+    await this.projectsRepository.findOneById(id);
 
     await this.usersRepository.checkIfUserExists(ids);
 
-    const userIds = Array.from(
-      new Set([...project.members.map((m) => m.id), ...ids]),
-    );
+    const [tableName, sourceCol, targetCol] =
+      this.projectsRepository.getJunctionEntityNames("members");
 
-    await this.projectsRepository.save({
-      ...project,
-      members: userIds.map((id) => ({ id })),
-    });
+    await this.projectsRepository
+      .createQueryBuilder()
+      .insert()
+      .into(tableName)
+      .values(
+        ids.map((userId) => ({
+          [sourceCol]: id,
+          [targetCol]: userId,
+        })),
+      )
+      .orIgnore()
+      .execute();
   }
 
   async deleteMembers(
@@ -76,17 +83,15 @@ export class ProjectsService {
   ) {
     const { ids } = modifyProjectMemberDto;
 
-    const project = await this.projectsRepository.findOneById(id, ["members"]);
-    const existingUserIds = project.members.map((m) => m.id);
+    await this.projectsRepository.findOneById(id);
 
     await this.usersRepository.checkIfUserExists(ids);
 
-    const newUserIds = existingUserIds.filter((id) => !ids.includes(id));
-
-    await this.projectsRepository.save({
-      ...project,
-      members: newUserIds.map((id) => ({ id })),
-    });
+    await this.usersRepository
+      .createQueryBuilder()
+      .relation(Project, "members")
+      .of(id)
+      .remove(ids);
   }
 
   async getTeams(id: number) {
@@ -97,17 +102,25 @@ export class ProjectsService {
   async addTeams(id: number, modifyProjectMemberDto: ModifyProjectMembersDto) {
     const { ids } = modifyProjectMemberDto;
 
-    const project = await this.projectsRepository.findOneById(id, ["teams"]);
-    const existingTeamIds = project.teams.map((team) => team.id);
+    await this.projectsRepository.findOneById(id);
 
     await this.teamsRepository.checkIfTeamsExist(ids);
 
-    const newTeamIds = Array.from(new Set([...existingTeamIds, ...ids]));
+    const [tableName, sourceCol, targetCol] =
+      this.projectsRepository.getJunctionEntityNames("teams");
 
-    await this.projectsRepository.save({
-      ...project,
-      teams: newTeamIds.map((id) => ({ id })),
-    });
+    await this.projectsRepository
+      .createQueryBuilder()
+      .insert()
+      .into(tableName)
+      .values(
+        ids.map((teamId) => ({
+          [sourceCol]: id,
+          [targetCol]: teamId,
+        })),
+      )
+      .orIgnore()
+      .execute();
   }
 
   async deleteTeams(
@@ -116,16 +129,14 @@ export class ProjectsService {
   ) {
     const { ids } = modifyProjectMemberDto;
 
-    const project = await this.projectsRepository.findOneById(id, ["teams"]);
-    const existingTeamIds = project.teams.map((team) => team.id);
+    await this.projectsRepository.findOneById(id);
 
     await this.teamsRepository.checkIfTeamsExist(ids);
 
-    const newTeamIds = existingTeamIds.filter((id) => !ids.includes(id));
-
-    await this.projectsRepository.save({
-      ...project,
-      teams: newTeamIds.map((id) => ({ id })),
-    });
+    await this.teamsRepository
+      .createQueryBuilder()
+      .relation(Project, "teams")
+      .of(id)
+      .remove(ids);
   }
 }
