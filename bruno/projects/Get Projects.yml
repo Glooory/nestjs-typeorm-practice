@@ -5,7 +5,26 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/projects"
+  url: "{{baseUrl}}/projects?memberIds=2&memberIds=5"
+  params:
+    - name: endAt
+      value: '"2015-11-11"'
+      type: query
+      disabled: true
+    - name: name
+      value: ""
+      type: query
+      disabled: true
+    - name: memberIds
+      value: "2"
+      type: query
+    - name: memberIds
+      value: "5"
+      type: query
+    - name: teamIds
+      value: "1"
+      type: query
+      disabled: true
   auth: inherit
 
 settings:

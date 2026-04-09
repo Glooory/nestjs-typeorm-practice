@@ -4,6 +4,7 @@ import { User } from "src/users/user.entity";
 import { UsersRepository } from "src/users/users.repository";
 import { validateStartAndEndAt } from "src/utils/date";
 import { CreateProjectDto } from "./dto/create-project.dto";
+import { FilterProjectDto } from "./dto/filter-project.dto";
 import { ModifyProjectMembersDto } from "./dto/modify-project-members.dto";
 import { UpdateProjectDto } from "./dto/update-project.dto";
 import { Project } from "./project.entity";
@@ -17,8 +18,8 @@ export class ProjectsService {
     private teamsRepository: TeamsRepository,
   ) {}
 
-  async getProjects(): Promise<Project[]> {
-    return this.projectsRepository.find();
+  async getProjects(filterProjectDto: FilterProjectDto): Promise<Project[]> {
+    return this.projectsRepository.getProjects(filterProjectDto);
   }
 
   async createProject(createProjectDto: CreateProjectDto, user: User) {

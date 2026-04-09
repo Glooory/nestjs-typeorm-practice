@@ -3,6 +3,7 @@ import { User } from "src/users/user.entity";
 import { validateStartAndEndAt } from "src/utils/date";
 import { DataSource, Repository } from "typeorm";
 import { CreateProjectDto } from "./dto/create-project.dto";
+import { FilterProjectDto } from "./dto/filter-project.dto";
 import { Project } from "./project.entity";
 
 @Injectable()
@@ -44,5 +45,40 @@ export class ProjectsRepository extends Repository<Project> {
     }
 
     return project;
+  }
+
+  async getProjects(filterProjectDto?: FilterProjectDto) {
+    const { name, startAt, endAt, memberIds, teamIds } = filterProjectDto ?? {};
+
+    const query = this.createQueryBuilder("project");
+
+    query.leftJoinAndSelect("project.members", "members");
+    query.leftJoinAndSelect("project.teams", "teams");
+
+    if (name?.trim()) {
+      query.andWhere(`project.name ILIKE :name`, { name: `%${name}%` });
+    }
+
+    if (startAt) {
+      query.andWhere(`project.start_at >= :startAt`, { startAt });
+    }
+
+    if (endAt) {
+      query.andWhere(`project.end_at <= :endAt`, { endAt });
+    }
+
+    if (memberIds?.length) {
+      query
+        .innerJoin("project.members", "filteredMember")
+        .andWhere(`filteredMember.id IN (:...memberIds)`, { memberIds });
+    }
+
+    if (teamIds?.length) {
+      query
+        .innerJoin("project.teams", "filteredTeam")
+        .andWhere(`filteredTeam.id IN (:...teamIds)`, { teamIds });
+    }
+
+    return query.orderBy("project.id", "ASC").getMany();
   }
 }

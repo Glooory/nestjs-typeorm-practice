@@ -7,12 +7,14 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Query,
   Version,
 } from "@nestjs/common";
 import { NotEmptyPipe } from "src/pipes/not-empty.pipe";
 import { GetUser } from "src/users/get-user.decorator";
 import { User } from "src/users/user.entity";
 import { CreateProjectDto } from "./dto/create-project.dto";
+import { FilterProjectDto } from "./dto/filter-project.dto";
 import { ModifyProjectMembersDto } from "./dto/modify-project-members.dto";
 import { UpdateProjectDto } from "./dto/update-project.dto";
 import { ProjectsService } from "./projects.service";
@@ -32,8 +34,8 @@ export class ProjectsController {
 
   @Version("1")
   @Get()
-  getProjects() {
-    return this.projectsService.getProjects();
+  getProjects(@Query() filterProjectDto: FilterProjectDto) {
+    return this.projectsService.getProjects(filterProjectDto);
   }
 
   @Version("1")

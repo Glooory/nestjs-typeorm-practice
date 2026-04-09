@@ -10,14 +10,14 @@ http:
     type: json
     data: |-
       {
-        "teamIds": [1,2,4]
+        "teamIds": [1,5]
       }
   auth: inherit
 
 runtime:
   variables:
     - name: projectId
-      value: "1"
+      value: "5"
 
 settings:
   encodeUrl: true
