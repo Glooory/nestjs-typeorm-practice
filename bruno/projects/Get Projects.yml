@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/projects?memberIds=2&memberIds=5"
+  url: "{{baseUrl}}/projects"
   params:
     - name: endAt
       value: '"2015-11-11"'
@@ -18,9 +18,11 @@ http:
     - name: memberIds
       value: "2"
       type: query
+      disabled: true
     - name: memberIds
       value: "5"
       type: query
+      disabled: true
     - name: teamIds
       value: "1"
       type: query

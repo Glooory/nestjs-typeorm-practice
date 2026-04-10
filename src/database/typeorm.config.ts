@@ -1,6 +1,7 @@
 import { TypeOrmModuleOptions } from "@nestjs/typeorm";
 import path from "node:path";
 import { DataSourceOptions } from "typeorm";
+import { SeederOptions } from "typeorm-extension";
 import { ConfigSchema } from "../config.schema";
 
 type DatabaseConfig = Pick<
@@ -16,7 +17,7 @@ export type TypeOrmConfig = TypeOrmModuleOptions & DataSourceOptions;
 
 export const createTypeOrmOptions = (
   config: DatabaseConfig,
-): TypeOrmConfig => ({
+): TypeOrmConfig & SeederOptions => ({
   type: "postgres",
   host: config.POSTGRES_HOST,
   port: config.POSTGRES_PORT,
@@ -26,4 +27,5 @@ export const createTypeOrmOptions = (
   synchronize: false,
   entities: [path.join(__dirname, "..", "**", "*.entity.{ts,js}")],
   migrations: [path.join(__dirname, "migrations", "*.{ts,js}")],
+  factories: [path.join(__dirname, "factories", "*.{ts,js}")],
 });

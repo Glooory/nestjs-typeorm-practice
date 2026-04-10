@@ -4,7 +4,7 @@ import { User } from "src/users/user.entity";
 import { CreateUserDto } from "../users/dto/create-user.dto";
 import { AuthService } from "./auth.service";
 import { LocalAuthGuard } from "./local-auth.guard";
-import { SkipJwtAuth } from "./skip-jwt-auth.decrator";
+import { SkipJwtAuth } from "./skip-jwt-auth.decorator";
 
 @Controller("auth")
 export class AuthController {

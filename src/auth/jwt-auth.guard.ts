@@ -2,7 +2,7 @@ import { ExecutionContext, Injectable } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
 import { AuthGuard } from "@nestjs/passport";
 import { Observable } from "rxjs";
-import { SKIP_JWT_AUTH_KEY } from "./skip-jwt-auth.decrator";
+import { SKIP_JWT_AUTH_KEY } from "./skip-jwt-auth.decorator";
 
 @Injectable()
 export class JwtAuthGuard extends AuthGuard("jwt") {
