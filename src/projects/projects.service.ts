@@ -2,8 +2,11 @@ import { Injectable } from "@nestjs/common";
 import { TeamsRepository } from "src/teams/teams.repository";
 import { User } from "src/users/user.entity";
 import { UsersRepository } from "src/users/users.repository";
+import { getPaginationOffset } from "src/utils";
 import { validateStartAndEndAt } from "src/utils/date";
 import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
+import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
+import { Brackets } from "typeorm";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { FilterProjectDto } from "./dto/filter-project.dto";
 import { ModifyProjectMembersDto } from "./dto/modify-project-members.dto";
@@ -48,9 +51,39 @@ export class ProjectsService {
     return project;
   }
 
-  async getMembers(id: number): Promise<User[]> {
-    const project = await this.projectsRepository.findOneById(id, ["members"]);
-    return project.members;
+  async getMembers(
+    id: number,
+    searchFilterDto?: SearchFilterDto,
+  ): Promise<PaginationResponseDto<User>> {
+    const { search, page = 1, pageSize = 10 } = searchFilterDto || {};
+
+    const query = this.usersRepository
+      .createQueryBuilder("user")
+      .innerJoin("user.projects", "project", `project.id = :projectId`, {
+        projectId: id,
+      });
+
+    if (search) {
+      query.andWhere(
+        new Brackets((qy) => {
+          return qy
+            .andWhere(`user.username ILIKE :username`, {
+              username: `%${search}%`,
+            })
+            .orWhere(`user.email ILIKE :email`, {
+              email: `%${search}%`,
+            });
+        }),
+      );
+    }
+
+    const [users, total] = await query
+      .orderBy("user.id", "ASC")
+      .skip(getPaginationOffset(page, pageSize))
+      .take(pageSize)
+      .getManyAndCount();
+
+    return new PaginationResponseDto(page, pageSize, total, users);
   }
 
   async addMembers(

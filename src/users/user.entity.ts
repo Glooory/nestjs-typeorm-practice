@@ -8,6 +8,7 @@ import {
   ManyToMany,
   type Relation,
 } from "typeorm";
+import { Project } from "../../src/projects/project.entity";
 import { Team } from "../../src/teams/team.entity";
 import { BaseEntity } from "./../utils/entities/base.entity";
 
@@ -31,6 +32,10 @@ export class User extends BaseEntity {
   @ApiHideProperty()
   @ManyToMany(() => Team, (team) => team.users, { eager: false })
   teams: Relation<Team[]>;
+
+  @ApiHideProperty()
+  @ManyToMany(() => Project, (project) => project.members, { eager: false })
+  projects: Relation<Project[]>;
 
   @BeforeInsert()
   async beforeInsert() {

@@ -1,8 +1,5 @@
 import { ApiHideProperty } from "@nestjs/swagger";
 import { Exclude } from "class-transformer";
-import { Team } from "src/teams/team.entity";
-import { User } from "src/users/user.entity";
-import { BaseEntity } from "src/utils/entities/base.entity";
 import {
   Column,
   Entity,
@@ -11,6 +8,9 @@ import {
   ManyToMany,
   ManyToOne,
 } from "typeorm";
+import { Team } from "../../src/teams/team.entity";
+import { User } from "../../src/users/user.entity";
+import { BaseEntity } from "../../src/utils/entities/base.entity";
 
 @Entity("projects")
 export class Project extends BaseEntity {
@@ -34,12 +34,12 @@ export class Project extends BaseEntity {
   endAt?: Date;
 
   @ApiHideProperty()
-  @ManyToMany((type) => User, { eager: false })
+  @ManyToMany((type) => User, (user) => user.projects, { eager: false })
   @JoinTable()
   members: User[];
 
   @ApiHideProperty()
-  @ManyToMany((type) => Team, { eager: false })
+  @ManyToMany((type) => Team, (team) => team.projects, { eager: false })
   @JoinTable()
   teams: Team[];
 

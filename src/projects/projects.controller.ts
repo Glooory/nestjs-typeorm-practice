@@ -15,6 +15,7 @@ import { GetUser } from "src/users/get-user.decorator";
 import { User } from "src/users/user.entity";
 import { ApiPaginatedResponse } from "src/utils/decorators/api-paginated-response.decorator";
 import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
+import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { FilterProjectDto } from "./dto/filter-project.dto";
 import { ModifyProjectMembersDto } from "./dto/modify-project-members.dto";
@@ -53,10 +54,14 @@ export class ProjectsController {
     return this.projectsService.updateProject(id, updateProjectDto);
   }
 
+  @ApiPaginatedResponse(User)
   @Version("1")
   @Get("/:id/members")
-  async getMembers(@Param("id", ParseIntPipe) id: number) {
-    return this.projectsService.getMembers(id);
+  async getMembers(
+    @Param("id", ParseIntPipe) id: number,
+    @Query() searchFilterDto?: SearchFilterDto,
+  ): Promise<PaginationResponseDto<User>> {
+    return this.projectsService.getMembers(id, searchFilterDto);
   }
 
   @Version("1")
