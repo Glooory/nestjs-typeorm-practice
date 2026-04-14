@@ -1,7 +1,14 @@
 import { ApiHideProperty } from "@nestjs/swagger";
 import * as bcrypt from "bcrypt";
 import { Exclude } from "class-transformer";
-import { BeforeInsert, Column, Entity } from "typeorm";
+import {
+  BeforeInsert,
+  Column,
+  Entity,
+  ManyToMany,
+  type Relation,
+} from "typeorm";
+import { Team } from "../../src/teams/team.entity";
 import { BaseEntity } from "./../utils/entities/base.entity";
 
 @Entity("users")
@@ -20,6 +27,10 @@ export class User extends BaseEntity {
   })
   @ApiHideProperty()
   password: string;
+
+  @ApiHideProperty()
+  @ManyToMany(() => Team, (team) => team.users, { eager: false })
+  teams: Relation<Team[]>;
 
   @BeforeInsert()
   async beforeInsert() {

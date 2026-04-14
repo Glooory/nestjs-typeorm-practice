@@ -11,6 +11,21 @@ export class TeamsRepository extends Repository<Team> {
     super(Team, dataSource.createEntityManager());
   }
 
+  getJunctionEntityNames(
+    relation: "users",
+  ): [tableName: string, sourceCol: string, targetCol: string] {
+    const relationMetadata =
+      this.metadata.findRelationWithPropertyPath(relation);
+    const tableName = relationMetadata?.junctionEntityMetadata?.tableName || "";
+
+    const sourceCol =
+      relationMetadata?.junctionEntityMetadata?.columns[0].propertyName || "";
+    const targetCol =
+      relationMetadata?.junctionEntityMetadata?.columns[1].propertyName || "";
+
+    return [tableName, sourceCol, targetCol];
+  }
+
   async checkIfTeamsExist(
     ids: number[],
     throwNotFoundException = true,

@@ -1,6 +1,6 @@
 import { User } from "src/users/user.entity";
 import { BaseEntity } from "src/utils/entities/base.entity";
-import { Column, Entity, JoinTable, ManyToMany } from "typeorm";
+import { Column, Entity, JoinTable, ManyToMany, type Relation } from "typeorm";
 
 @Entity("teams")
 export class Team extends BaseEntity {
@@ -11,7 +11,7 @@ export class Team extends BaseEntity {
   })
   name: string;
 
-  @ManyToMany((type) => User, { eager: false })
+  @ManyToMany((type) => User, (user) => user.teams, { eager: false })
   @JoinTable()
-  users: User[];
+  users: Relation<User[]>;
 }

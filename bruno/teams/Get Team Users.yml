@@ -6,6 +6,15 @@ info:
 http:
   method: GET
   url: "{{baseUrl}}/teams/{{teamId}}/users"
+  params:
+    - name: pageSize
+      value: "5"
+      type: query
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+      disabled: true
   auth: inherit
 
 runtime:

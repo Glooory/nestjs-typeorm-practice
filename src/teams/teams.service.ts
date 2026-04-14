@@ -1,6 +1,10 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { partition } from "lodash";
+import { User } from "src/users/user.entity";
+import { UsersRepository } from "src/users/users.repository";
+import { getPaginationOffset } from "src/utils";
 import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
+import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
 import { CreateTeamDto } from "./dto/create-team.dto";
 import { FilterTeamDto } from "./dto/filter-team.dto";
 import { ModifyTeamUsersDto } from "./dto/modify-team-users.dto";
@@ -9,7 +13,10 @@ import { TeamsRepository } from "./teams.repository";
 
 @Injectable()
 export class TeamsService {
-  constructor(private teamsRepository: TeamsRepository) {}
+  constructor(
+    private teamsRepository: TeamsRepository,
+    private usersRepository: UsersRepository,
+  ) {}
 
   async createTeam(createTeamDto: CreateTeamDto) {
     const { name } = createTeamDto;
@@ -38,8 +45,27 @@ export class TeamsService {
     return team;
   }
 
-  async getTeamUsers(id: number) {
-    return this.getTeam(id, ["users"]);
+  async getTeamUsers(
+    id: number,
+    searchFilterDto?: SearchFilterDto,
+  ): Promise<PaginationResponseDto<User>> {
+    const { search, page = 1, pageSize = 10 } = searchFilterDto || {};
+
+    const query = this.usersRepository
+      .createQueryBuilder("user")
+      .innerJoin("user.teams", "team", `team.id = :teamId`, { teamId: id });
+
+    if (search) {
+      query.andWhere(`user.name ILIKE :search`, { search: `%${search}%` });
+    }
+
+    const [users, total] = await query
+      .orderBy("user.id", "ASC")
+      .skip(getPaginationOffset(page, pageSize))
+      .take(pageSize)
+      .getManyAndCount();
+
+    return new PaginationResponseDto(page, pageSize, total, users);
   }
 
   async addTeamUsers(id: number, addTeamUsersDto: ModifyTeamUsersDto) {
