@@ -22,7 +22,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   async validate(jwtPayload: JwtPayload): Promise<User> {
     const { email } = jwtPayload;
 
-    const user = this.authService.findOneByEmail(email);
+    const user = await this.authService.findOneByEmail(email);
 
     if (!user) {
       throw new UnauthorizedException();
