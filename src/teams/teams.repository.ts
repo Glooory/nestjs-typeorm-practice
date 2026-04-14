@@ -1,4 +1,8 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
+import {
+  DEFAULT_PAGINATION_PAGE,
+  DEFAULT_PAGINATION_PAGE_SIZE,
+} from "src/constants/pagination";
 import { getPaginationOffset } from "src/utils";
 import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { DataSource, In, Repository } from "typeorm";
@@ -47,7 +51,11 @@ export class TeamsRepository extends Repository<Team> {
   async getTeams(
     filterTeamDto?: FilterTeamDto,
   ): Promise<PaginationResponseDto<Team>> {
-    const { search, page = 1, pageSize = 10 } = filterTeamDto || {};
+    const {
+      search,
+      page = DEFAULT_PAGINATION_PAGE,
+      pageSize = DEFAULT_PAGINATION_PAGE_SIZE,
+    } = filterTeamDto || {};
 
     const query = this.createQueryBuilder("team");
     if (search) {

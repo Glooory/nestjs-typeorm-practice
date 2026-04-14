@@ -1,4 +1,8 @@
 import { Injectable } from "@nestjs/common";
+import {
+  DEFAULT_PAGINATION_PAGE,
+  DEFAULT_PAGINATION_PAGE_SIZE,
+} from "src/constants/pagination";
 import { Team } from "src/teams/team.entity";
 import { TeamsRepository } from "src/teams/teams.repository";
 import { User } from "src/users/user.entity";
@@ -56,7 +60,11 @@ export class ProjectsService {
     id: number,
     searchFilterDto?: SearchFilterDto,
   ): Promise<PaginationResponseDto<User>> {
-    const { search, page = 1, pageSize = 10 } = searchFilterDto || {};
+    const {
+      search,
+      page = DEFAULT_PAGINATION_PAGE,
+      pageSize = DEFAULT_PAGINATION_PAGE_SIZE,
+    } = searchFilterDto || {};
 
     const query = this.usersRepository
       .createQueryBuilder("user")
@@ -135,7 +143,11 @@ export class ProjectsService {
     id: number,
     searchFilterDto?: SearchFilterDto,
   ): Promise<PaginationResponseDto<Team>> {
-    const { search, page = 1, pageSize = 10 } = searchFilterDto || {};
+    const {
+      search,
+      page = DEFAULT_PAGINATION_PAGE,
+      pageSize = DEFAULT_PAGINATION_PAGE_SIZE,
+    } = searchFilterDto || {};
 
     const query = this.teamsRepository
       .createQueryBuilder("team")

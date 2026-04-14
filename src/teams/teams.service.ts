@@ -1,5 +1,9 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { partition } from "lodash";
+import {
+  DEFAULT_PAGINATION_PAGE,
+  DEFAULT_PAGINATION_PAGE_SIZE,
+} from "src/constants/pagination";
 import { User } from "src/users/user.entity";
 import { UsersRepository } from "src/users/users.repository";
 import { getPaginationOffset } from "src/utils";
@@ -49,7 +53,11 @@ export class TeamsService {
     id: number,
     searchFilterDto?: SearchFilterDto,
   ): Promise<PaginationResponseDto<User>> {
-    const { search, page = 1, pageSize = 10 } = searchFilterDto || {};
+    const {
+      search,
+      page = DEFAULT_PAGINATION_PAGE,
+      pageSize = DEFAULT_PAGINATION_PAGE_SIZE,
+    } = searchFilterDto || {};
 
     const query = this.usersRepository
       .createQueryBuilder("user")

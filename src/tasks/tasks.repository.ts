@@ -5,6 +5,10 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { isNil } from "lodash";
+import {
+  DEFAULT_PAGINATION_PAGE,
+  DEFAULT_PAGINATION_PAGE_SIZE,
+} from "src/constants/pagination";
 import { User } from "src/users/user.entity";
 import { getPaginationOffset } from "src/utils";
 import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
@@ -29,8 +33,8 @@ export class TasksRepository extends Repository<Task> {
     const {
       search: search,
       status,
-      page = 1,
-      pageSize = 10,
+      page = DEFAULT_PAGINATION_PAGE,
+      pageSize = DEFAULT_PAGINATION_PAGE_SIZE,
     } = filterTaskDto || {};
 
     const query = this.createQueryBuilder("task");

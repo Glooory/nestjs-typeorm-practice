@@ -1,4 +1,8 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
+import {
+  DEFAULT_PAGINATION_PAGE,
+  DEFAULT_PAGINATION_PAGE_SIZE,
+} from "src/constants/pagination";
 import { User } from "src/users/user.entity";
 import { getPaginationOffset } from "src/utils";
 import { validateStartAndEndAt } from "src/utils/date";
@@ -73,8 +77,8 @@ export class ProjectsRepository extends Repository<Project> {
       endAt,
       memberIds,
       teamIds,
-      page = 1,
-      pageSize = 10,
+      page = DEFAULT_PAGINATION_PAGE,
+      pageSize = DEFAULT_PAGINATION_PAGE_SIZE,
     } = filterProjectDto || {};
 
     const query = this.createQueryBuilder("project");

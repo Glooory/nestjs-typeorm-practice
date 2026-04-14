@@ -5,6 +5,10 @@ import {
   Logger,
   NotFoundException,
 } from "@nestjs/common";
+import {
+  DEFAULT_PAGINATION_PAGE,
+  DEFAULT_PAGINATION_PAGE_SIZE,
+} from "src/constants/pagination";
 import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
 import { Brackets, DataSource, In, Repository } from "typeorm";
@@ -66,8 +70,11 @@ export class UsersRepository extends Repository<User> {
   async getUsers(
     searchFilterDto?: SearchFilterDto,
   ): Promise<PaginationResponseDto<User>> {
-    const { search: _search, page = 1, pageSize = 10 } = searchFilterDto || {};
-    const search = _search?.trim();
+    const {
+      search,
+      page = DEFAULT_PAGINATION_PAGE,
+      pageSize = DEFAULT_PAGINATION_PAGE_SIZE,
+    } = searchFilterDto || {};
 
     const query = this.createQueryBuilder("user");
 
