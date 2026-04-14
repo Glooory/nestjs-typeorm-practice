@@ -1,12 +1,27 @@
-import { Controller, Get, Version } from "@nestjs/common";
+import { Controller, Get, Query, Version } from "@nestjs/common";
+import { ApiPaginatedResponse } from "src/utils/decorators/api-paginated-response.decorator";
+import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
+import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
 import { GetUser } from "./get-user.decorator";
 import { User } from "./user.entity";
+import { UsersService } from "./users.service";
 
 @Controller("users")
 export class UsersController {
+  constructor(private usersService: UsersService) {}
+
   @Version("1")
   @Get("me")
   getCurrentUser(@GetUser() user: User): User {
     return user;
+  }
+
+  @Version("1")
+  @Get()
+  @ApiPaginatedResponse(User)
+  getUsers(
+    @Query() searchFilterDto: SearchFilterDto,
+  ): Promise<PaginationResponseDto<User>> {
+    return this.usersService.getUsers(searchFilterDto);
   }
 }
