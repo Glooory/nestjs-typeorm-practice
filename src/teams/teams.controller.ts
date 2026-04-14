@@ -9,6 +9,8 @@ import {
   Query,
   Version,
 } from "@nestjs/common";
+import { ApiPaginatedResponse } from "src/utils/decorators/api-paginated-response.decorator";
+import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { CreateTeamDto } from "./dto/create-team.dto";
 import { FilterTeamDto } from "./dto/filter-team.dto";
 import { ModifyTeamUsersDto } from "./dto/modify-team-users.dto";
@@ -25,9 +27,12 @@ export class TeamsController {
     return this.teamsService.createTeam(createTeamDto);
   }
 
+  @ApiPaginatedResponse(Team)
   @Version("1")
   @Get()
-  async getTeams(@Query() filterTeamDto: FilterTeamDto): Promise<Team[]> {
+  async getTeams(
+    @Query() filterTeamDto: FilterTeamDto,
+  ): Promise<PaginationResponseDto<Team>> {
     return this.teamsService.getTeams(filterTeamDto);
   }
 

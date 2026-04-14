@@ -1,5 +1,8 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
+import { getPaginationOffset } from "src/utils";
+import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { DataSource, In, Repository } from "typeorm";
+import { FilterTeamDto } from "./dto/filter-team.dto";
 import { Team } from "./team.entity";
 
 @Injectable()
@@ -24,5 +27,24 @@ export class TeamsRepository extends Repository<Team> {
     }
 
     return [existingTeamIds, missingTeams];
+  }
+
+  async getTeams(
+    filterTeamDto?: FilterTeamDto,
+  ): Promise<PaginationResponseDto<Team>> {
+    const { search, page = 1, pageSize = 10 } = filterTeamDto || {};
+
+    const query = this.createQueryBuilder("team");
+    if (search) {
+      query.andWhere(`team.name ILIKE :name`, { name: `%${search}%` });
+    }
+
+    const [teams, total] = await query
+      .orderBy("team.id")
+      .offset(getPaginationOffset(page, pageSize))
+      .limit(pageSize)
+      .getManyAndCount();
+
+    return new PaginationResponseDto(page, pageSize, total, teams);
   }
 }

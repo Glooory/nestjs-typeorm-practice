@@ -6,6 +6,19 @@ info:
 http:
   method: GET
   url: "{{baseUrl}}/teams"
+  params:
+    - name: page
+      value: "1"
+      type: query
+      disabled: true
+    - name: pageSize
+      value: "5"
+      type: query
+      disabled: true
+    - name: search
+      value: C
+      type: query
+      disabled: true
   auth: inherit
 
 settings:

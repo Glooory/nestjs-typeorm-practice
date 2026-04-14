@@ -6,6 +6,7 @@ import {
 } from "@nestjs/common";
 import { isNil } from "lodash";
 import { User } from "src/users/user.entity";
+import { getPaginationOffset } from "src/utils";
 import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { Brackets, DataSource, Repository } from "typeorm";
 import { CreateTaskDto } from "./dto/create-task.dto";
@@ -23,10 +24,14 @@ export class TasksRepository extends Repository<Task> {
 
   async getTasks(
     user: User,
-    filterTaskDto: FilterTaskDto,
+    filterTaskDto?: FilterTaskDto,
   ): Promise<PaginationResponseDto<Task>> {
-    const { search: _search, status, page, pageSize } = filterTaskDto;
-    const search = !isNil(_search) ? _search?.trim() : "";
+    const {
+      search: search,
+      status,
+      page = 1,
+      pageSize = 10,
+    } = filterTaskDto || {};
 
     const query = this.createQueryBuilder("task");
 
@@ -51,7 +56,7 @@ export class TasksRepository extends Repository<Task> {
     try {
       const [tasks, total] = await query
         .orderBy("task.id")
-        .offset((page - 1) * pageSize)
+        .offset(getPaginationOffset(page, pageSize))
         .limit(pageSize)
         .getManyAndCount();
 

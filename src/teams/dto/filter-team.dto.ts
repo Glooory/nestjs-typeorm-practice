@@ -1,4 +1,3 @@
-import { PartialType } from "@nestjs/swagger";
-import { CreateTeamDto } from "./create-team.dto";
+import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
 
-export class FilterTeamDto extends PartialType(CreateTeamDto) {}
+export class FilterTeamDto extends SearchFilterDto {}

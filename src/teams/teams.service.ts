@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { partition } from "lodash";
+import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { CreateTeamDto } from "./dto/create-team.dto";
 import { FilterTeamDto } from "./dto/filter-team.dto";
 import { ModifyTeamUsersDto } from "./dto/modify-team-users.dto";
@@ -19,16 +20,10 @@ export class TeamsService {
     return team;
   }
 
-  async getTeams(filterTeamDto: FilterTeamDto): Promise<Team[]> {
-    const name = (filterTeamDto?.name || "").trim();
-
-    const query = this.teamsRepository.createQueryBuilder("team");
-    if (name) {
-      query.andWhere(`team.name ILIKE :name`, { name: `%${name}%` });
-    }
-
-    const teams = await query.getMany();
-    return teams;
+  async getTeams(
+    filterTeamDto: FilterTeamDto,
+  ): Promise<PaginationResponseDto<Team>> {
+    return this.teamsRepository.getTeams(filterTeamDto);
   }
 
   async getTeam(id: number, relations: string[] = []): Promise<Team> {
