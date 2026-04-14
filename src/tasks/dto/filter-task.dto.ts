@@ -1,12 +1,9 @@
 import { Type } from "class-transformer";
-import { IsEnum, IsOptional, IsString } from "class-validator";
+import { IsEnum, IsOptional } from "class-validator";
+import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
 import { TaskStatus } from "../task.status";
 
-export class FilterTaskDto {
-  @IsOptional()
-  @IsString()
-  keyword?: string;
-
+export class FilterTaskDto extends SearchFilterDto {
   @IsOptional()
   @Type(() => Number)
   @IsEnum(TaskStatus)

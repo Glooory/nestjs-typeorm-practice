@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { User } from "src/users/user.entity";
+import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { CreateTaskDto } from "./dto/create-task.dto";
 import { FilterTaskDto } from "./dto/filter-task.dto";
 import { UpdateTaskDto } from "./dto/update-task.dto";
@@ -14,7 +15,10 @@ export class TasksService {
     return this.tasksRepository.createTask(createTaskDto, user);
   }
 
-  async getTasks(user: User, filterTaskDto: FilterTaskDto): Promise<Task[]> {
+  async getTasks(
+    user: User,
+    filterTaskDto: FilterTaskDto,
+  ): Promise<PaginationResponseDto<Task>> {
     return this.tasksRepository.getTasks(user, filterTaskDto);
   }
 

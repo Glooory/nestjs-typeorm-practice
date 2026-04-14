@@ -6,6 +6,7 @@ import {
 } from "@nestjs/common";
 import { isNil } from "lodash";
 import { User } from "src/users/user.entity";
+import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { Brackets, DataSource, Repository } from "typeorm";
 import { CreateTaskDto } from "./dto/create-task.dto";
 import { FilterTaskDto } from "./dto/filter-task.dto";
@@ -20,33 +21,41 @@ export class TasksRepository extends Repository<Task> {
     super(Task, dataSource.createEntityManager());
   }
 
-  async getTasks(user: User, filterTaskDto: FilterTaskDto) {
-    let { keyword, status } = filterTaskDto;
-    keyword = !isNil(keyword) ? keyword?.trim() : "";
+  async getTasks(
+    user: User,
+    filterTaskDto: FilterTaskDto,
+  ): Promise<PaginationResponseDto<Task>> {
+    const { search: _search, status, page, pageSize } = filterTaskDto;
+    const search = !isNil(_search) ? _search?.trim() : "";
 
     const query = this.createQueryBuilder("task");
 
     query.andWhere({ user: { id: user.id } });
 
-    if (!isNil(status)) {
-      query.andWhere("task.status = :status", { status });
-    }
-
-    if (keyword) {
+    if (search) {
       query.andWhere(
         new Brackets((qb) => {
           qb.where("task.title ILIKE :keyword", {
-            keyword: `%${keyword}%`,
+            keyword: `%${search}%`,
           }).orWhere("task.content ILIKE :keyword", {
-            keyword: `%${keyword}%`,
+            keyword: `%${search}%`,
           });
         }),
       );
     }
 
+    if (!isNil(status)) {
+      query.andWhere("task.status = :status", { status });
+    }
+
     try {
-      const tasks = await query.getMany();
-      return tasks;
+      const [tasks, total] = await query
+        .orderBy("task.id")
+        .offset((page - 1) * pageSize)
+        .limit(pageSize)
+        .getManyAndCount();
+
+      return new PaginationResponseDto(page, pageSize, total, tasks);
     } catch {
       this.logger.error(
         `Failed to retrieve tasks with User: ${user.id}, Filter: ${JSON.stringify(filterTaskDto)}`,

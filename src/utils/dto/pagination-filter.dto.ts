@@ -6,11 +6,11 @@ export class PaginationFilterDto {
   @IsInt()
   @Min(1)
   @Type(() => Number)
-  page?: number;
+  page: number = 1;
 
   @IsOptional()
   @IsInt()
   @Min(1)
   @Type(() => Number)
-  pageSize?: number;
+  pageSize: number = 10;
 }

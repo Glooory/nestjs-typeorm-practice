@@ -13,9 +13,11 @@ import {
 import { NotEmptyPipe } from "src/pipes/not-empty.pipe";
 import { GetUser } from "src/users/get-user.decorator";
 import { User } from "src/users/user.entity";
+import { ApiPaginatedResponse } from "src/utils/decorators/api-paginated-response.decorator";
 import { CreateTaskDto } from "./dto/create-task.dto";
 import { FilterTaskDto } from "./dto/filter-task.dto";
 import { UpdateTaskDto } from "./dto/update-task.dto";
+import { Task } from "./task.entity";
 import { TasksService } from "./tasks.service";
 
 @Controller("tasks")
@@ -24,6 +26,7 @@ export class TasksController {
 
   @Version("1")
   @Get()
+  @ApiPaginatedResponse(Task)
   getTasks(@GetUser() user: User, @Query() filterTaskDto: FilterTaskDto) {
     return this.tasksService.getTasks(user, filterTaskDto);
   }
