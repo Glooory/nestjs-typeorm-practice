@@ -6,12 +6,25 @@ info:
 http:
   method: GET
   url: "{{baseUrl}}/projects/{{projectId}}/teams"
+  params:
+    - name: page
+      value: "1"
+      type: query
+      disabled: true
+    - name: pageSize
+      value: "5"
+      type: query
+      disabled: true
+    - name: search
+      value: W
+      type: query
+      disabled: true
   auth: inherit
 
 runtime:
   variables:
     - name: projectId
-      value: "1"
+      value: "3"
 
 settings:
   encodeUrl: true

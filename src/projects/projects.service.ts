@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { Team } from "src/teams/team.entity";
 import { TeamsRepository } from "src/teams/teams.repository";
 import { User } from "src/users/user.entity";
 import { UsersRepository } from "src/users/users.repository";
@@ -130,9 +131,31 @@ export class ProjectsService {
       .remove(ids);
   }
 
-  async getTeams(id: number) {
-    const project = await this.projectsRepository.findOneById(id, ["teams"]);
-    return project.teams;
+  async getTeams(
+    id: number,
+    searchFilterDto?: SearchFilterDto,
+  ): Promise<PaginationResponseDto<Team>> {
+    const { search, page = 1, pageSize = 10 } = searchFilterDto || {};
+
+    const query = this.teamsRepository
+      .createQueryBuilder("team")
+      .innerJoin("team.projects", "project", `project.id = :projectId`, {
+        projectId: id,
+      });
+
+    if (search) {
+      query.andWhere(`team.name ILIKE :teamName`, {
+        teamName: `%${search}%`,
+      });
+    }
+
+    const [teams, total] = await query
+      .orderBy("team.id")
+      .skip(getPaginationOffset(page, pageSize))
+      .take(pageSize)
+      .getManyAndCount();
+
+    return new PaginationResponseDto(page, pageSize, total, teams);
   }
 
   async addTeams(id: number, modifyProjectMemberDto: ModifyProjectMembersDto) {

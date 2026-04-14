@@ -11,6 +11,7 @@ import {
   Version,
 } from "@nestjs/common";
 import { NotEmptyPipe } from "src/pipes/not-empty.pipe";
+import { Team } from "src/teams/team.entity";
 import { GetUser } from "src/users/get-user.decorator";
 import { User } from "src/users/user.entity";
 import { ApiPaginatedResponse } from "src/utils/decorators/api-paginated-response.decorator";
@@ -82,10 +83,14 @@ export class ProjectsController {
     return this.projectsService.deleteMembers(id, modifyProjectMembersDto);
   }
 
+  @ApiPaginatedResponse(Team)
   @Version("1")
   @Get("/:id/teams")
-  async getTeams(@Param("id", ParseIntPipe) id: number) {
-    return this.projectsService.getTeams(id);
+  async getTeams(
+    @Param("id", ParseIntPipe) id: number,
+    @Query() searchFilterDto?: SearchFilterDto,
+  ): Promise<PaginationResponseDto<Team>> {
+    return this.projectsService.getTeams(id, searchFilterDto);
   }
 
   @Version("1")

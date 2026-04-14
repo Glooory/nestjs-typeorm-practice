@@ -5,17 +5,20 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/projects/{{projectId}}/members?page=1&pageSize=10&search=on"
+  url: "{{baseUrl}}/projects/{{projectId}}/members"
   params:
     - name: page
       value: "1"
       type: query
+      disabled: true
     - name: pageSize
       value: "10"
       type: query
+      disabled: true
     - name: search
       value: on
       type: query
+      disabled: true
   auth: inherit
 
 runtime:
