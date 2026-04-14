@@ -13,10 +13,13 @@ import {
 import { NotEmptyPipe } from "src/pipes/not-empty.pipe";
 import { GetUser } from "src/users/get-user.decorator";
 import { User } from "src/users/user.entity";
+import { ApiPaginatedResponse } from "src/utils/decorators/api-paginated-response.decorator";
+import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { FilterProjectDto } from "./dto/filter-project.dto";
 import { ModifyProjectMembersDto } from "./dto/modify-project-members.dto";
 import { UpdateProjectDto } from "./dto/update-project.dto";
+import { Project } from "./project.entity";
 import { ProjectsService } from "./projects.service";
 
 @Controller("projects")
@@ -32,9 +35,12 @@ export class ProjectsController {
     return this.projectsService.createProject(createProjectDto, user);
   }
 
+  @ApiPaginatedResponse(Project)
   @Version("1")
   @Get()
-  getProjects(@Query() filterProjectDto: FilterProjectDto) {
+  getProjects(
+    @Query() filterProjectDto: FilterProjectDto,
+  ): Promise<PaginationResponseDto<Project>> {
     return this.projectsService.getProjects(filterProjectDto);
   }
 

@@ -1,21 +1,8 @@
 import { Transform, Type } from "class-transformer";
-import {
-  IsArray,
-  IsDate,
-  IsInt,
-  IsOptional,
-  IsString,
-  MaxLength,
-  MinLength,
-} from "class-validator";
+import { IsArray, IsDate, IsInt, IsOptional } from "class-validator";
+import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
 
-export class FilterProjectDto {
-  @IsOptional()
-  @IsString()
-  @MinLength(0)
-  @MaxLength(100)
-  name: string;
-
+export class FilterProjectDto extends SearchFilterDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)

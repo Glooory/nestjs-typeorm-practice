@@ -11,8 +11,8 @@ http:
       value: '"2015-11-11"'
       type: query
       disabled: true
-    - name: name
-      value: ""
+    - name: search
+      value: Gr
       type: query
       disabled: true
     - name: memberIds

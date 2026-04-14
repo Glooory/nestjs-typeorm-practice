@@ -3,6 +3,7 @@ import { TeamsRepository } from "src/teams/teams.repository";
 import { User } from "src/users/user.entity";
 import { UsersRepository } from "src/users/users.repository";
 import { validateStartAndEndAt } from "src/utils/date";
+import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { FilterProjectDto } from "./dto/filter-project.dto";
 import { ModifyProjectMembersDto } from "./dto/modify-project-members.dto";
@@ -18,7 +19,9 @@ export class ProjectsService {
     private teamsRepository: TeamsRepository,
   ) {}
 
-  async getProjects(filterProjectDto: FilterProjectDto): Promise<Project[]> {
+  async getProjects(
+    filterProjectDto: FilterProjectDto,
+  ): Promise<PaginationResponseDto<Project>> {
     return this.projectsRepository.getProjects(filterProjectDto);
   }
 

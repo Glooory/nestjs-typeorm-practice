@@ -1,6 +1,8 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { User } from "src/users/user.entity";
+import { getPaginationOffset } from "src/utils";
 import { validateStartAndEndAt } from "src/utils/date";
+import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { DataSource, Repository } from "typeorm";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { FilterProjectDto } from "./dto/filter-project.dto";
@@ -62,16 +64,26 @@ export class ProjectsRepository extends Repository<Project> {
     return project;
   }
 
-  async getProjects(filterProjectDto?: FilterProjectDto) {
-    const { name, startAt, endAt, memberIds, teamIds } = filterProjectDto ?? {};
+  async getProjects(
+    filterProjectDto?: FilterProjectDto,
+  ): Promise<PaginationResponseDto<Project>> {
+    const {
+      search,
+      startAt,
+      endAt,
+      memberIds,
+      teamIds,
+      page = 1,
+      pageSize = 10,
+    } = filterProjectDto || {};
 
     const query = this.createQueryBuilder("project");
 
-    query.leftJoinAndSelect("project.members", "members");
-    query.leftJoinAndSelect("project.teams", "teams");
+    query.leftJoin("project.members", "members");
+    query.leftJoin("project.teams", "teams");
 
-    if (name?.trim()) {
-      query.andWhere(`project.name ILIKE :name`, { name: `%${name}%` });
+    if (search?.trim()) {
+      query.andWhere(`project.name ILIKE :name`, { name: `%${search}%` });
     }
 
     if (startAt) {
@@ -94,6 +106,12 @@ export class ProjectsRepository extends Repository<Project> {
         .andWhere(`filteredTeam.id IN (:...teamIds)`, { teamIds });
     }
 
-    return query.orderBy("project.id", "ASC").getMany();
+    const [projects, total] = await query
+      .orderBy("project.id", "ASC")
+      .offset(getPaginationOffset(page, pageSize))
+      .limit(pageSize)
+      .getManyAndCount();
+
+    return new PaginationResponseDto(page, pageSize, total, projects);
   }
 }
