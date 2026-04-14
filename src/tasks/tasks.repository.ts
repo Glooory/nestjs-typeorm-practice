@@ -5,13 +5,13 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { isNil } from "lodash";
+import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
 import {
   DEFAULT_PAGINATION_PAGE,
   DEFAULT_PAGINATION_PAGE_SIZE,
 } from "src/constants/pagination";
 import { User } from "src/users/user.entity";
 import { getPaginationOffset } from "src/utils";
-import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { Brackets, DataSource, Repository } from "typeorm";
 import { CreateTaskDto } from "./dto/create-task.dto";
 import { FilterTaskDto } from "./dto/filter-task.dto";

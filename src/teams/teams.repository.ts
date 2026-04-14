@@ -1,10 +1,10 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
+import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
 import {
   DEFAULT_PAGINATION_PAGE,
   DEFAULT_PAGINATION_PAGE_SIZE,
 } from "src/constants/pagination";
 import { getPaginationOffset } from "src/utils";
-import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { DataSource, In, Repository } from "typeorm";
 import { FilterTeamDto } from "./dto/filter-team.dto";
 import { Team } from "./team.entity";

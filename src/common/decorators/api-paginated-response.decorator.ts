@@ -1,6 +1,6 @@
 import { applyDecorators, Type } from "@nestjs/common";
 import { ApiExtraModels, ApiOkResponse, getSchemaPath } from "@nestjs/swagger";
-import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
+import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
 
 export const ApiPaginatedResponse = <T extends Type<any>>(model: T) => {
   return applyDecorators(

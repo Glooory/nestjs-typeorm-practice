@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
+import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
 import { User } from "src/users/user.entity";
-import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
 import { CreateTaskDto } from "./dto/create-task.dto";
 import { FilterTaskDto } from "./dto/filter-task.dto";
 import { UpdateTaskDto } from "./dto/update-task.dto";

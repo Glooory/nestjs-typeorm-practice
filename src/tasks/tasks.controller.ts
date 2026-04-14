@@ -10,10 +10,10 @@ import {
   Query,
   Version,
 } from "@nestjs/common";
+import { ApiPaginatedResponse } from "src/common/decorators/api-paginated-response.decorator";
 import { NotEmptyPipe } from "src/pipes/not-empty.pipe";
 import { GetUser } from "src/users/get-user.decorator";
 import { User } from "src/users/user.entity";
-import { ApiPaginatedResponse } from "src/utils/decorators/api-paginated-response.decorator";
 import { CreateTaskDto } from "./dto/create-task.dto";
 import { FilterTaskDto } from "./dto/filter-task.dto";
 import { UpdateTaskDto } from "./dto/update-task.dto";

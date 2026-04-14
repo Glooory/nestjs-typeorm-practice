@@ -1,3 +1,3 @@
-import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
+import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 
 export class FilterTeamDto extends SearchFilterDto {}

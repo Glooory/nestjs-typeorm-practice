@@ -9,10 +9,10 @@ import {
   Query,
   Version,
 } from "@nestjs/common";
+import { ApiPaginatedResponse } from "src/common/decorators/api-paginated-response.decorator";
+import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
+import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 import { User } from "src/users/user.entity";
-import { ApiPaginatedResponse } from "src/utils/decorators/api-paginated-response.decorator";
-import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
-import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
 import { CreateTeamDto } from "./dto/create-team.dto";
 import { FilterTeamDto } from "./dto/filter-team.dto";
 import { ModifyTeamUsersDto } from "./dto/modify-team-users.dto";

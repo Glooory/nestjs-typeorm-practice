@@ -10,13 +10,13 @@ import {
   Query,
   Version,
 } from "@nestjs/common";
+import { ApiPaginatedResponse } from "src/common/decorators/api-paginated-response.decorator";
+import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
+import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 import { NotEmptyPipe } from "src/pipes/not-empty.pipe";
 import { Team } from "src/teams/team.entity";
 import { GetUser } from "src/users/get-user.decorator";
 import { User } from "src/users/user.entity";
-import { ApiPaginatedResponse } from "src/utils/decorators/api-paginated-response.decorator";
-import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
-import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { FilterProjectDto } from "./dto/filter-project.dto";
 import { ModifyProjectMembersDto } from "./dto/modify-project-members.dto";

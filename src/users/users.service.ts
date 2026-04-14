@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
-import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
+import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
+import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 import { CreateUserDto } from "./dto/create-user.dto";
 import { User } from "./user.entity";
 import { UsersRepository } from "./users.repository";

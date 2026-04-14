@@ -10,7 +10,7 @@ import {
 } from "typeorm";
 import { Project } from "../../src/projects/project.entity";
 import { Team } from "../../src/teams/team.entity";
-import { BaseEntity } from "./../utils/entities/base.entity";
+import { BaseEntity } from "../common/entities/base.entity";
 
 @Entity("users")
 export class User extends BaseEntity {

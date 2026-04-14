@@ -1,4 +1,6 @@
 import { Injectable } from "@nestjs/common";
+import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
+import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 import {
   DEFAULT_PAGINATION_PAGE,
   DEFAULT_PAGINATION_PAGE_SIZE,
@@ -9,8 +11,6 @@ import { User } from "src/users/user.entity";
 import { UsersRepository } from "src/users/users.repository";
 import { getPaginationOffset } from "src/utils";
 import { validateStartAndEndAt } from "src/utils/date";
-import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
-import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
 import { Brackets } from "typeorm";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { FilterProjectDto } from "./dto/filter-project.dto";

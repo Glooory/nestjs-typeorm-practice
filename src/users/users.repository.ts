@@ -5,12 +5,12 @@ import {
   Logger,
   NotFoundException,
 } from "@nestjs/common";
+import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
+import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 import {
   DEFAULT_PAGINATION_PAGE,
   DEFAULT_PAGINATION_PAGE_SIZE,
 } from "src/constants/pagination";
-import { PaginationResponseDto } from "src/utils/dto/pagination-response.dto";
-import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
 import { Brackets, DataSource, In, Repository } from "typeorm";
 import { CreateUserDto } from "./dto/create-user.dto";
 import { User } from "./user.entity";

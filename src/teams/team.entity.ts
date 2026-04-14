@@ -2,7 +2,7 @@ import { ApiHideProperty } from "@nestjs/swagger";
 import { Column, Entity, JoinTable, ManyToMany, type Relation } from "typeorm";
 import { Project } from "../../src/projects/project.entity";
 import { User } from "../../src/users/user.entity";
-import { BaseEntity } from "../../src/utils/entities/base.entity";
+import { BaseEntity } from "../common/entities/base.entity";
 
 @Entity("teams")
 export class Team extends BaseEntity {

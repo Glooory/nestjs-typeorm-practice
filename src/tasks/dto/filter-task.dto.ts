@@ -1,6 +1,6 @@
 import { Type } from "class-transformer";
 import { IsEnum, IsOptional } from "class-validator";
-import { SearchFilterDto } from "src/utils/dto/search-filter.dto";
+import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 import { TaskStatus } from "../task.status";
 
 export class FilterTaskDto extends SearchFilterDto {
