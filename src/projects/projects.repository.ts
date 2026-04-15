@@ -112,8 +112,8 @@ export class ProjectsRepository extends Repository<Project> {
 
     const [projects, total] = await query
       .orderBy("project.id", "ASC")
-      .offset(getPaginationOffset(page, pageSize))
-      .limit(pageSize)
+      .skip(getPaginationOffset(page, pageSize))
+      .take(pageSize)
       .getManyAndCount();
 
     return new PaginationResponseDto(page, pageSize, total, projects);
