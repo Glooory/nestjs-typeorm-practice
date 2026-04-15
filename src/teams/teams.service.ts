@@ -51,6 +51,12 @@ export class TeamsService {
     return team;
   }
 
+  async deleteTeam(id: number): Promise<DeleteResponseDto> {
+    await this.teamsRepository.delete(id);
+
+    return new DeleteResponseDto(id);
+  }
+
   async getTeamUsers(
     id: number,
     searchFilterDto?: SearchFilterDto,

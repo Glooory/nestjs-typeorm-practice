@@ -1,0 +1,20 @@
+info:
+  name: Delete Team
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/teams/{{teamId}}"
+  auth: inherit
+
+runtime:
+  variables:
+    - name: teamId
+      value: "13"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

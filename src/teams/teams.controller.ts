@@ -47,6 +47,15 @@ export class TeamsController {
     return this.teamsService.getTeam(id);
   }
 
+  @ApiStandardResponse(DeleteResponseDto)
+  @Version("1")
+  @Delete("/:id")
+  async deleteTeam(
+    @Param("id", ParseIntPipe) id: number,
+  ): Promise<DeleteResponseDto> {
+    return this.teamsService.deleteTeam(id);
+  }
+
   @ApiStandardResponse(Team, { status: 201 })
   @Version("1")
   @Post("/:id/users")
