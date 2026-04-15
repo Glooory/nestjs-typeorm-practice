@@ -10,6 +10,7 @@ import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import "reflect-metadata";
 import { AppModule } from "./app.module";
 import { GlobalExceptionsFilter } from "./common/filters/global-exception.filter";
+import { LatencyLoggingInterceptor } from "./common/interceptors/latency-logging.interceptor";
 import { ResponseTransformInterceptor } from "./common/interceptors/response-transform.interceptor";
 import { IConfigService } from "./config.schema";
 
@@ -30,6 +31,7 @@ async function bootstrap() {
   app.useGlobalInterceptors(
     new ClassSerializerInterceptor(app.get(Reflector)),
     new ResponseTransformInterceptor(),
+    new LatencyLoggingInterceptor(),
   );
 
   app.useGlobalFilters(new GlobalExceptionsFilter(app.get(HttpAdapterHost)));
