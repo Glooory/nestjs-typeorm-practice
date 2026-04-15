@@ -64,6 +64,12 @@ export class ProjectsService {
     return project;
   }
 
+  async deleteProject(id: number): Promise<DeleteResponseDto> {
+    await this.projectsRepository.softDelete(id);
+
+    return new DeleteResponseDto(id);
+  }
+
   async getMembers(
     id: number,
     searchFilterDto?: SearchFilterDto,

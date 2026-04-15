@@ -1,0 +1,20 @@
+info:
+  name: Delete Project
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/projects/{{projectId}}"
+  auth: inherit
+
+runtime:
+  variables:
+    - name: projectId
+      value: "55"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

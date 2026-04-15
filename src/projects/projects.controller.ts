@@ -59,6 +59,15 @@ export class ProjectsController {
     return this.projectsService.updateProject(id, updateProjectDto);
   }
 
+  @ApiStandardResponse(DeleteResponseDto)
+  @Version("1")
+  @Delete("/:id")
+  async deleteProject(
+    @Param("id", ParseIntPipe) id: number,
+  ): Promise<DeleteResponseDto> {
+    return this.projectsService.deleteProject(id);
+  }
+
   @ApiStandardResponse(User, { isPaginated: true })
   @Version("1")
   @Get("/:id/members")
