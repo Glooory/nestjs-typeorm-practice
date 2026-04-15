@@ -9,7 +9,8 @@ import {
   Query,
   Version,
 } from "@nestjs/common";
-import { ApiPaginatedResponse } from "src/common/decorators/api-paginated-response.decorator";
+import { ApiStandardResponse } from "src/common/decorators/api-standard-response.decorator";
+import { DeleteResponseDto } from "src/common/dto/delete-response.dto";
 import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
 import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 import { User } from "src/users/user.entity";
@@ -23,13 +24,14 @@ import { TeamsService } from "./teams.service";
 export class TeamsController {
   constructor(private teamsService: TeamsService) {}
 
+  @ApiStandardResponse(Team, { status: 201 })
   @Version("1")
   @Post()
   async createTeam(@Body() createTeamDto: CreateTeamDto) {
     return this.teamsService.createTeam(createTeamDto);
   }
 
-  @ApiPaginatedResponse(Team)
+  @ApiStandardResponse(Team, { isPaginated: true })
   @Version("1")
   @Get()
   async getTeams(
@@ -38,12 +40,14 @@ export class TeamsController {
     return this.teamsService.getTeams(filterTeamDto);
   }
 
+  @ApiStandardResponse(Team)
   @Version("1")
   @Get("/:id")
   async getTeam(@Param("id", ParseIntPipe) id: number) {
     return this.teamsService.getTeam(id);
   }
 
+  @ApiStandardResponse(Team, { status: 201 })
   @Version("1")
   @Post("/:id/users")
   async addUsersToTeam(
@@ -53,7 +57,7 @@ export class TeamsController {
     return this.teamsService.addTeamUsers(id, addTeamUsersDto);
   }
 
-  @ApiPaginatedResponse(User)
+  @ApiStandardResponse(User, { isPaginated: true })
   @Version("1")
   @Get("/:id/users")
   async getTeamUsers(
@@ -63,12 +67,13 @@ export class TeamsController {
     return this.teamsService.getTeamUsers(id, searchFilterDto);
   }
 
+  @ApiStandardResponse(DeleteResponseDto)
   @Version("1")
   @Delete("/:id/users")
   async deleteTeamUsers(
     @Param("id", ParseIntPipe) id: number,
     @Body() modifyTeamUsersDto: ModifyTeamUsersDto,
-  ) {
+  ): Promise<DeleteResponseDto> {
     return this.teamsService.deleteTeamUsers(id, modifyTeamUsersDto);
   }
 }

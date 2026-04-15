@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { partition } from "lodash";
+import { DeleteResponseDto } from "src/common/dto/delete-response.dto";
 import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
 import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 import {
@@ -22,7 +23,7 @@ export class TeamsService {
     private usersRepository: UsersRepository,
   ) {}
 
-  async createTeam(createTeamDto: CreateTeamDto) {
+  async createTeam(createTeamDto: CreateTeamDto): Promise<Team> {
     const { name } = createTeamDto;
     const team = await this.teamsRepository.save(
       this.teamsRepository.create({ name }),
@@ -42,8 +43,9 @@ export class TeamsService {
       where: { id },
       relations,
     });
+
     if (!team) {
-      throw new NotFoundException();
+      throw new NotFoundException(`Team with id: ${id} not found.`);
     }
 
     return team;
@@ -58,6 +60,8 @@ export class TeamsService {
       page = DEFAULT_PAGINATION_PAGE,
       pageSize = DEFAULT_PAGINATION_PAGE_SIZE,
     } = searchFilterDto || {};
+
+    await this.getTeam(id);
 
     const query = this.usersRepository
       .createQueryBuilder("user")
@@ -76,7 +80,10 @@ export class TeamsService {
     return new PaginationResponseDto(page, pageSize, total, users);
   }
 
-  async addTeamUsers(id: number, addTeamUsersDto: ModifyTeamUsersDto) {
+  async addTeamUsers(
+    id: number,
+    addTeamUsersDto: ModifyTeamUsersDto,
+  ): Promise<Team> {
     const team = await this.getTeam(id, ["users"]);
     const newUserIds = Array.from(
       new Set([
@@ -93,7 +100,10 @@ export class TeamsService {
     return newTeam;
   }
 
-  async deleteTeamUsers(id: number, modifyTeamUsersDto: ModifyTeamUsersDto) {
+  async deleteTeamUsers(
+    id: number,
+    modifyTeamUsersDto: ModifyTeamUsersDto,
+  ): Promise<DeleteResponseDto> {
     const team = await this.getTeam(id, ["users"]);
 
     const [userIdToDelete, noneExistUserId] = partition(
@@ -113,5 +123,7 @@ export class TeamsService {
       ...team,
       users: newUsers,
     });
+
+    return new DeleteResponseDto(id);
   }
 }

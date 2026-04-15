@@ -10,7 +10,9 @@ import {
   Query,
   Version,
 } from "@nestjs/common";
-import { ApiPaginatedResponse } from "src/common/decorators/api-paginated-response.decorator";
+import { ApiStandardResponse } from "src/common/decorators/api-standard-response.decorator";
+import { DeleteResponseDto } from "src/common/dto/delete-response.dto";
+import { EmptyResponseDto } from "src/common/dto/empty-response.dto";
 import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
 import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 import { NotEmptyPipe } from "src/pipes/not-empty.pipe";
@@ -28,16 +30,17 @@ import { ProjectsService } from "./projects.service";
 export class ProjectsController {
   constructor(private projectsService: ProjectsService) {}
 
+  @ApiStandardResponse(Project, { status: 201 })
   @Version("1")
   @Post()
   async createProject(
     @Body() createProjectDto: CreateProjectDto,
     @GetUser() user: User,
-  ) {
+  ): Promise<Project> {
     return this.projectsService.createProject(createProjectDto, user);
   }
 
-  @ApiPaginatedResponse(Project)
+  @ApiStandardResponse(Project, { isPaginated: true })
   @Version("1")
   @Get()
   getProjects(
@@ -46,6 +49,7 @@ export class ProjectsController {
     return this.projectsService.getProjects(filterProjectDto);
   }
 
+  @ApiStandardResponse(Project)
   @Version("1")
   @Patch("/:id")
   async updateProject(
@@ -55,7 +59,7 @@ export class ProjectsController {
     return this.projectsService.updateProject(id, updateProjectDto);
   }
 
-  @ApiPaginatedResponse(User)
+  @ApiStandardResponse(User, { isPaginated: true })
   @Version("1")
   @Get("/:id/members")
   async getMembers(
@@ -65,25 +69,27 @@ export class ProjectsController {
     return this.projectsService.getMembers(id, searchFilterDto);
   }
 
+  @ApiStandardResponse(EmptyResponseDto, { status: 201 })
   @Version("1")
   @Post("/:id/members")
   async addMembers(
     @Param("id", ParseIntPipe) id: number,
     @Body(NotEmptyPipe) modifyProjectMemberDto: ModifyProjectMembersDto,
-  ) {
+  ): Promise<EmptyResponseDto> {
     return this.projectsService.addMembers(id, modifyProjectMemberDto);
   }
 
+  @ApiStandardResponse(DeleteResponseDto)
   @Version("1")
   @Delete("/:id/users")
   async deleteMember(
     @Param("id", ParseIntPipe) id: number,
     @Body(NotEmptyPipe) modifyProjectMembersDto: ModifyProjectMembersDto,
-  ) {
+  ): Promise<DeleteResponseDto> {
     return this.projectsService.deleteMembers(id, modifyProjectMembersDto);
   }
 
-  @ApiPaginatedResponse(Team)
+  @ApiStandardResponse(Team, { isPaginated: true })
   @Version("1")
   @Get("/:id/teams")
   async getTeams(
@@ -93,21 +99,23 @@ export class ProjectsController {
     return this.projectsService.getTeams(id, searchFilterDto);
   }
 
+  @ApiStandardResponse(EmptyResponseDto, { status: 201 })
   @Version("1")
   @Post("/:id/teams")
   async addTeams(
     @Param("id", ParseIntPipe) id: number,
     @Body(NotEmptyPipe) modifyProjectMemberDto: ModifyProjectMembersDto,
-  ) {
+  ): Promise<EmptyResponseDto> {
     return this.projectsService.addTeams(id, modifyProjectMemberDto);
   }
 
+  @ApiStandardResponse(DeleteResponseDto)
   @Version("1")
   @Delete("/:id/teams")
   async deleteTeams(
     @Param("id", ParseIntPipe) id: number,
     @Body(NotEmptyPipe) modifyProjectMemberDto: ModifyProjectMembersDto,
-  ) {
+  ): Promise<DeleteResponseDto> {
     return this.projectsService.deleteTeams(id, modifyProjectMemberDto);
   }
 }

@@ -5,10 +5,12 @@ import {
   VersioningType,
 } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
-import { NestFactory, Reflector } from "@nestjs/core";
+import { HttpAdapterHost, NestFactory, Reflector } from "@nestjs/core";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import "reflect-metadata";
 import { AppModule } from "./app.module";
+import { GlobalExceptionsFilter } from "./common/filters/global-exception.filter";
+import { ResponseTransformInterceptor } from "./common/interceptors/response-transform.interceptor";
 import { IConfigService } from "./config.schema";
 
 async function bootstrap() {
@@ -25,7 +27,12 @@ async function bootstrap() {
   SwaggerModule.setup("api", app, documentFactory);
 
   app.useGlobalPipes(new ValidationPipe({ transform: true }));
-  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
+  app.useGlobalInterceptors(
+    new ClassSerializerInterceptor(app.get(Reflector)),
+    new ResponseTransformInterceptor(),
+  );
+
+  app.useGlobalFilters(new GlobalExceptionsFilter(app.get(HttpAdapterHost)));
 
   app.setGlobalPrefix("api", {
     exclude: [{ path: "health", method: RequestMethod.GET }],

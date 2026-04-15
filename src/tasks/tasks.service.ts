@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { DeleteResponseDto } from "src/common/dto/delete-response.dto";
 import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
 import { User } from "src/users/user.entity";
 import { CreateTaskDto } from "./dto/create-task.dto";
@@ -11,7 +12,7 @@ import { TasksRepository } from "./tasks.repository";
 export class TasksService {
   constructor(private tasksRepository: TasksRepository) {}
 
-  async createTask(createTaskDto: CreateTaskDto, user: User) {
+  async createTask(createTaskDto: CreateTaskDto, user: User): Promise<Task> {
     return this.tasksRepository.createTask(createTaskDto, user);
   }
 
@@ -26,7 +27,11 @@ export class TasksService {
     return this.tasksRepository.getTask(id, user);
   }
 
-  async updateTask(id: number, updateTaskDto: UpdateTaskDto, user: User) {
+  async updateTask(
+    id: number,
+    updateTaskDto: UpdateTaskDto,
+    user: User,
+  ): Promise<Task> {
     const task = await this.getTask(id, user);
 
     Object.assign(task, updateTaskDto);
@@ -34,9 +39,11 @@ export class TasksService {
     return this.tasksRepository.save(task);
   }
 
-  async deleteTask(id: number, user: User) {
+  async deleteTask(id: number, user: User): Promise<DeleteResponseDto> {
     const task = await this.getTask(id, user);
 
     await this.tasksRepository.delete(task);
+
+    return new DeleteResponseDto(id);
   }
 }

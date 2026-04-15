@@ -9,11 +9,11 @@ import { UsersRepository } from "./users.repository";
 export class UsersService {
   constructor(private usersRepository: UsersRepository) {}
 
-  async createUser(createUserDto: CreateUserDto) {
+  async createUser(createUserDto: CreateUserDto): Promise<User> {
     return this.usersRepository.createUser(createUserDto);
   }
 
-  async findOneByEmail(email: string) {
+  async findOneByEmail(email: string): Promise<User> {
     return this.usersRepository.findOneByEmail(email);
   }
 

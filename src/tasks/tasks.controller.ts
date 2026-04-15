@@ -10,7 +10,8 @@ import {
   Query,
   Version,
 } from "@nestjs/common";
-import { ApiPaginatedResponse } from "src/common/decorators/api-paginated-response.decorator";
+import { ApiStandardResponse } from "src/common/decorators/api-standard-response.decorator";
+import { DeleteResponseDto } from "src/common/dto/delete-response.dto";
 import { NotEmptyPipe } from "src/pipes/not-empty.pipe";
 import { GetUser } from "src/users/get-user.decorator";
 import { User } from "src/users/user.entity";
@@ -24,25 +25,34 @@ import { TasksService } from "./tasks.service";
 export class TasksController {
   constructor(private tasksService: TasksService) {}
 
+  @ApiStandardResponse(Task, { isPaginated: true })
   @Version("1")
   @Get()
-  @ApiPaginatedResponse(Task)
   getTasks(@GetUser() user: User, @Query() filterTaskDto: FilterTaskDto) {
     return this.tasksService.getTasks(user, filterTaskDto);
   }
 
+  @ApiStandardResponse(Task, { status: 201 })
   @Version("1")
   @Post()
-  createTask(@Body() createTaskDto: CreateTaskDto, @GetUser() user: User) {
+  createTask(
+    @Body() createTaskDto: CreateTaskDto,
+    @GetUser() user: User,
+  ): Promise<Task> {
     return this.tasksService.createTask(createTaskDto, user);
   }
 
+  @ApiStandardResponse(Task)
   @Version("1")
   @Get("/:id")
-  getTask(@Param("id", ParseIntPipe) id: number, @GetUser() user: User) {
+  getTask(
+    @Param("id", ParseIntPipe) id: number,
+    @GetUser() user: User,
+  ): Promise<Task> {
     return this.tasksService.getTask(id, user);
   }
 
+  @ApiStandardResponse(Task)
   @Version("1")
   @Patch("/:id")
   updateTask(
@@ -53,9 +63,13 @@ export class TasksController {
     return this.tasksService.updateTask(id, updateTaskDto, user);
   }
 
+  @ApiStandardResponse(DeleteResponseDto)
   @Version("1")
   @Delete("/:id")
-  deleteTask(@Param("id", ParseIntPipe) id: number, @GetUser() user: User) {
+  deleteTask(
+    @Param("id", ParseIntPipe) id: number,
+    @GetUser() user: User,
+  ): Promise<DeleteResponseDto> {
     return this.tasksService.deleteTask(id, user);
   }
 }

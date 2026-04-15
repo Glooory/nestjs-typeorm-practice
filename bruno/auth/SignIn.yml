@@ -19,7 +19,7 @@ runtime:
   scripts:
     - type: after-response
       code: |-
-        const token = res.body.accessToken;
+        const token = res.body.data.accessToken;
 
         bru.setEnvVar("authToken", token);
 

@@ -6,6 +6,7 @@ import { UsersService } from "src/users/users.service";
 import { CreateUserDto } from "../users/dto/create-user.dto";
 import { AuthCredentialsDto } from "./dto/auth-credentials.dto";
 import { JwtPayload } from "./dto/jwt-payload.interface";
+import { SignInResponseDto } from "./dto/sign-in-response.dto";
 
 @Injectable()
 export class AuthService {
@@ -18,7 +19,7 @@ export class AuthService {
     return this.usersService.createUser(createUserDto);
   }
 
-  async signIn(user: User) {
+  async signIn(user: User): Promise<SignInResponseDto> {
     if (user) {
       const { email, username } = user;
       const payload: JwtPayload = { email, username };
@@ -45,7 +46,7 @@ export class AuthService {
     }
   }
 
-  async findOneByEmail(email: string) {
+  async findOneByEmail(email: string): Promise<User> {
     return this.usersService.findOneByEmail(email);
   }
 }

@@ -1,4 +1,6 @@
 import { Injectable } from "@nestjs/common";
+import { DeleteResponseDto } from "src/common/dto/delete-response.dto";
+import { EmptyResponseDto } from "src/common/dto/empty-response.dto";
 import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
 import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 import {
@@ -33,11 +35,17 @@ export class ProjectsService {
     return this.projectsRepository.getProjects(filterProjectDto);
   }
 
-  async createProject(createProjectDto: CreateProjectDto, user: User) {
+  async createProject(
+    createProjectDto: CreateProjectDto,
+    user: User,
+  ): Promise<Project> {
     return this.projectsRepository.createProject(createProjectDto, user);
   }
 
-  async updateProject(id: number, updateProjectDto: UpdateProjectDto) {
+  async updateProject(
+    id: number,
+    updateProjectDto: UpdateProjectDto,
+  ): Promise<Project> {
     const { name, startAt, endAt } = updateProjectDto;
     const exits = await this.projectsRepository.findOneById(id);
 
@@ -65,6 +73,8 @@ export class ProjectsService {
       page = DEFAULT_PAGINATION_PAGE,
       pageSize = DEFAULT_PAGINATION_PAGE_SIZE,
     } = searchFilterDto || {};
+
+    await this.projectsRepository.findOneById(id);
 
     const query = this.usersRepository
       .createQueryBuilder("user")
@@ -98,7 +108,7 @@ export class ProjectsService {
   async addMembers(
     id: number,
     modifyProjectMembersDto: ModifyProjectMembersDto,
-  ) {
+  ): Promise<EmptyResponseDto> {
     const { ids } = modifyProjectMembersDto;
 
     await this.projectsRepository.findOneById(id);
@@ -120,12 +130,14 @@ export class ProjectsService {
       )
       .orIgnore()
       .execute();
+
+    return new EmptyResponseDto();
   }
 
   async deleteMembers(
     id: number,
     modifyProjectMemberDto: ModifyProjectMembersDto,
-  ) {
+  ): Promise<DeleteResponseDto> {
     const { ids } = modifyProjectMemberDto;
 
     await this.projectsRepository.findOneById(id);
@@ -137,6 +149,8 @@ export class ProjectsService {
       .relation(Project, "members")
       .of(id)
       .remove(ids);
+
+    return new DeleteResponseDto(ids);
   }
 
   async getTeams(
@@ -148,6 +162,8 @@ export class ProjectsService {
       page = DEFAULT_PAGINATION_PAGE,
       pageSize = DEFAULT_PAGINATION_PAGE_SIZE,
     } = searchFilterDto || {};
+
+    await this.projectsRepository.findOneById(id);
 
     const query = this.teamsRepository
       .createQueryBuilder("team")
@@ -170,7 +186,10 @@ export class ProjectsService {
     return new PaginationResponseDto(page, pageSize, total, teams);
   }
 
-  async addTeams(id: number, modifyProjectMemberDto: ModifyProjectMembersDto) {
+  async addTeams(
+    id: number,
+    modifyProjectMemberDto: ModifyProjectMembersDto,
+  ): Promise<EmptyResponseDto> {
     const { ids } = modifyProjectMemberDto;
 
     await this.projectsRepository.findOneById(id);
@@ -192,12 +211,14 @@ export class ProjectsService {
       )
       .orIgnore()
       .execute();
+
+    return new EmptyResponseDto();
   }
 
   async deleteTeams(
     id: number,
     modifyProjectMemberDto: ModifyProjectMembersDto,
-  ) {
+  ): Promise<DeleteResponseDto> {
     const { ids } = modifyProjectMemberDto;
 
     await this.projectsRepository.findOneById(id);
@@ -209,5 +230,7 @@ export class ProjectsService {
       .relation(Project, "teams")
       .of(id)
       .remove(ids);
+
+    return new DeleteResponseDto(ids);
   }
 }

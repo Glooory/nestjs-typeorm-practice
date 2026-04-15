@@ -1,5 +1,6 @@
 import {
   CreateDateColumn,
+  DeleteDateColumn,
   Entity,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
@@ -21,4 +22,10 @@ export class BaseEntity {
     type: "timestamptz",
   })
   updatedAt: Date;
+
+  @DeleteDateColumn({
+    name: "deleted_at",
+    type: "timestamptz",
+  })
+  deletedAt: Date;
 }

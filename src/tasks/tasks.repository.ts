@@ -73,7 +73,7 @@ export class TasksRepository extends Repository<Task> {
     }
   }
 
-  async createTask(createTask: CreateTaskDto, user: User) {
+  async createTask(createTask: CreateTaskDto, user: User): Promise<Task> {
     const { title, content } = createTask;
     const task: Task = await this.save(
       this.create({
@@ -91,7 +91,7 @@ export class TasksRepository extends Repository<Task> {
     const task = await this.findOne({ where: { id, user: { id: user.id } } });
 
     if (!task) {
-      throw new NotFoundException();
+      throw new NotFoundException(`Task with id: ${id} not found.`);
     }
 
     return task;
