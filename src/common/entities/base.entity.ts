@@ -1,3 +1,4 @@
+import { Exclude } from "class-transformer";
 import {
   CreateDateColumn,
   DeleteDateColumn,
@@ -26,6 +27,9 @@ export class BaseEntity {
   @DeleteDateColumn({
     name: "deleted_at",
     type: "timestamptz",
+  })
+  @Exclude({
+    toPlainOnly: true,
   })
   deletedAt: Date;
 }
