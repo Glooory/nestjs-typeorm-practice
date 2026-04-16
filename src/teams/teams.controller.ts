@@ -13,6 +13,8 @@ import { ApiStandardResponse } from "src/common/decorators/api-standard-response
 import { DeleteResponseDto } from "src/common/dto/delete-response.dto";
 import { PaginationResponseDto } from "src/common/dto/pagination-response.dto";
 import { SearchFilterDto } from "src/common/dto/search-filter.dto";
+import { Role } from "src/users/user-role.decorator";
+import { UserRole } from "src/users/user-role.enum";
 import { User } from "src/users/user.entity";
 import { CreateTeamDto } from "./dto/create-team.dto";
 import { FilterTeamDto } from "./dto/filter-team.dto";
@@ -26,6 +28,7 @@ export class TeamsController {
 
   @ApiStandardResponse(Team, { status: 201 })
   @Version("1")
+  @Role(UserRole.ADMIN)
   @Post()
   async createTeam(@Body() createTeamDto: CreateTeamDto) {
     return this.teamsService.createTeam(createTeamDto);
@@ -49,6 +52,7 @@ export class TeamsController {
 
   @ApiStandardResponse(DeleteResponseDto)
   @Version("1")
+  @Role(UserRole.ADMIN)
   @Delete("/:id")
   async deleteTeam(
     @Param("id", ParseIntPipe) id: number,
@@ -58,6 +62,7 @@ export class TeamsController {
 
   @ApiStandardResponse(Team, { status: 201 })
   @Version("1")
+  @Role(UserRole.ADMIN)
   @Post("/:id/users")
   async addUsersToTeam(
     @Param("id", ParseIntPipe) id: number,
@@ -78,6 +83,7 @@ export class TeamsController {
 
   @ApiStandardResponse(DeleteResponseDto)
   @Version("1")
+  @Role(UserRole.ADMIN)
   @Delete("/:id/users")
   async deleteTeamUsers(
     @Param("id", ParseIntPipe) id: number,

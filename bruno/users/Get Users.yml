@@ -5,14 +5,16 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/users?pageNumber=1&pageSize=5"
+  url: "{{baseUrl}}/users"
   params:
     - name: pageNumber
       value: "1"
       type: query
+      disabled: true
     - name: pageSize
-      value: "5"
+      value: "10"
       type: query
+      disabled: true
     - name: search
       value: ""
       type: query

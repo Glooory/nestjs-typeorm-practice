@@ -1,3 +1,4 @@
+import { UserRole } from "src/users/user-role.enum";
 import { User } from "src/users/user.entity";
 import { DataSource } from "typeorm";
 import { Seeder, SeederFactoryManager } from "typeorm-extension";
@@ -17,6 +18,7 @@ export default class UserSeeder implements Seeder {
     const testUser = await userFactory.make();
     testUser.username = "testuser";
     testUser.email = "testuser@example.com";
+    testUser.role = UserRole.ADMIN;
     users.push(testUser);
 
     for (let i = 0; i < 20; i++) {

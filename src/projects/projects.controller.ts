@@ -18,6 +18,8 @@ import { SearchFilterDto } from "src/common/dto/search-filter.dto";
 import { NotEmptyPipe } from "src/pipes/not-empty.pipe";
 import { Team } from "src/teams/team.entity";
 import { GetUser } from "src/users/get-user.decorator";
+import { Role } from "src/users/user-role.decorator";
+import { UserRole } from "src/users/user-role.enum";
 import { User } from "src/users/user.entity";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { FilterProjectDto } from "./dto/filter-project.dto";
@@ -32,6 +34,7 @@ export class ProjectsController {
 
   @ApiStandardResponse(Project, { status: 201 })
   @Version("1")
+  @Role(UserRole.ADMIN)
   @Post()
   async createProject(
     @Body() createProjectDto: CreateProjectDto,
@@ -51,6 +54,7 @@ export class ProjectsController {
 
   @ApiStandardResponse(Project)
   @Version("1")
+  @Role(UserRole.ADMIN)
   @Patch("/:id")
   async updateProject(
     @Param("id", ParseIntPipe) id: number,
@@ -61,6 +65,7 @@ export class ProjectsController {
 
   @ApiStandardResponse(DeleteResponseDto)
   @Version("1")
+  @Role(UserRole.ADMIN)
   @Delete("/:id")
   async deleteProject(
     @Param("id", ParseIntPipe) id: number,
@@ -80,6 +85,7 @@ export class ProjectsController {
 
   @ApiStandardResponse(EmptyResponseDto, { status: 201 })
   @Version("1")
+  @Role(UserRole.ADMIN)
   @Post("/:id/members")
   async addMembers(
     @Param("id", ParseIntPipe) id: number,
@@ -90,6 +96,7 @@ export class ProjectsController {
 
   @ApiStandardResponse(DeleteResponseDto)
   @Version("1")
+  @Role(UserRole.ADMIN)
   @Delete("/:id/users")
   async deleteMember(
     @Param("id", ParseIntPipe) id: number,
@@ -110,6 +117,7 @@ export class ProjectsController {
 
   @ApiStandardResponse(EmptyResponseDto, { status: 201 })
   @Version("1")
+  @Role(UserRole.ADMIN)
   @Post("/:id/teams")
   async addTeams(
     @Param("id", ParseIntPipe) id: number,
@@ -120,6 +128,7 @@ export class ProjectsController {
 
   @ApiStandardResponse(DeleteResponseDto)
   @Version("1")
+  @Role(UserRole.ADMIN)
   @Delete("/:id/teams")
   async deleteTeams(
     @Param("id", ParseIntPipe) id: number,

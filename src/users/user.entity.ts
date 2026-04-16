@@ -11,6 +11,7 @@ import {
 import { Project } from "../../src/projects/project.entity";
 import { Team } from "../../src/teams/team.entity";
 import { BaseEntity } from "../common/entities/base.entity";
+import { UserRole } from "./user-role.enum";
 
 @Entity("users")
 export class User extends BaseEntity {
@@ -21,6 +22,13 @@ export class User extends BaseEntity {
 
   @Column()
   username: string;
+
+  @Column({
+    type: "varchar",
+    length: 50,
+    default: UserRole.USER,
+  })
+  role: UserRole;
 
   @Column()
   @Exclude({

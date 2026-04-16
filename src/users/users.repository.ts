@@ -51,7 +51,7 @@ export class UsersRepository extends Repository<User> {
   async checkIfUserExists(
     ids: number[],
     throwExceptionWhenNotFound = true,
-  ): Promise<[Array<number>, Array<number>]> {
+  ): Promise<[Array<User>, Array<number>]> {
     if (ids.length < 1) return [[], []];
 
     const existingUsers = await this.findBy({ id: In(ids) });
@@ -64,7 +64,7 @@ export class UsersRepository extends Repository<User> {
       );
     }
 
-    return [existingUserIds, missingIds];
+    return [existingUsers, missingIds];
   }
 
   async getUsers(
