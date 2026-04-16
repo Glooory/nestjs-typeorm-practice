@@ -74,7 +74,7 @@ export class TeamsService {
       .innerJoin("user.teams", "team", `team.id = :teamId`, { teamId: id });
 
     if (search) {
-      query.andWhere(`user.name ILIKE :search`, { search: `%${search}%` });
+      query.andWhere(`user.username ILIKE :search`, { search: `%${search}%` });
     }
 
     const [users, total] = await query
