@@ -2,7 +2,7 @@ import { IncomingMessage } from "http";
 import { randomUUID } from "node:crypto";
 import { Options } from "pino-http";
 
-type Stage = "development" | "staging" | "production";
+type Stage = "development" | "test" | "staging" | "production";
 
 const redactedPaths = [
   "req.headers.authorization",
@@ -14,7 +14,8 @@ const redactedPaths = [
 
 export function createPinoLoggerOptions(stage: Stage): Options {
   return {
-    level: stage === "development" ? "debug" : "info",
+    level:
+      stage === "development" ? "debug" : stage === "test" ? "silent" : "info",
     autoLogging: {
       ignore: (req) => req.url === "/health",
     },

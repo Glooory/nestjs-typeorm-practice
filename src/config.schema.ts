@@ -3,7 +3,7 @@ import { ConfigService } from "@nestjs/config";
 import z from "zod";
 
 export const configSchema = z.object({
-  STAGE: z.enum(["development", "staging", "production"]),
+  STAGE: z.enum(["development", "test", "staging", "production"]),
   PORT: z.coerce.number().optional().default(3001),
   JWT_SECRET: z.string(),
   POSTGRES_HOST: z.string(),

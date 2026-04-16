@@ -13,7 +13,9 @@ export class Task extends BaseEntity {
   @Column()
   content: string;
 
-  @Column()
+  @Column({
+    type: "integer",
+  })
   status: TaskStatus;
 
   @Exclude({ toPlainOnly: true })

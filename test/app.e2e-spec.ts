@@ -1,32 +1,35 @@
-import { Test, TestingModule } from "@nestjs/testing";
-import { INestApplication } from "@nestjs/common";
 import request from "supertest";
-import { App } from "supertest/types";
-import { AppModule } from "./../src/app.module";
+import {
+  bootstrapTestApp,
+  clearDatabase,
+  closeTestApp,
+  type E2eTestContext,
+} from "./helpers/e2e-app.helper";
 
-describe("AppController (e2e)", () => {
-  let app: INestApplication<App>;
+describe("App smoke (e2e)", () => {
+  let context: E2eTestContext;
+
+  beforeAll(async () => {
+    context = await bootstrapTestApp();
+  });
 
   beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
-
-    app = moduleFixture.createNestApplication();
-    await app.init();
+    await clearDatabase(context.dataSource);
   });
 
-  it("/ (GET)", () => {
-    return request(app.getHttpServer())
-      .get("/")
-      .expect(200)
-      .expect("Hello World!");
+  afterAll(async () => {
+    await closeTestApp(context);
   });
 
-  it("/health (GET)", () => {
-    return request(app.getHttpServer())
+  it("GET /health returns ok", async () => {
+    await request(context.httpServer)
       .get("/health")
       .expect(200)
-      .expect({ status: "ok" });
+      .expect({
+        success: true,
+        data: {
+          status: "ok",
+        },
+      });
   });
 });

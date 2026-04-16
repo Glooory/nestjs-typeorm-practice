@@ -97,11 +97,18 @@ deployment process.
 $ npm run test
 
 # e2e tests
+$ npm run cp:env:test
+$ npm run test:db:up
 $ npm run test:e2e
+$ npm run test:db:down
 
 # test coverage
 $ npm run test:cov
 ```
+
+The e2e suite uses a dedicated Postgres database defined by `.env.test` and
+`docker-compose.test.yml`. It boots the real `AppModule`, runs real migrations,
+and clears the database between tests.
 
 ## Deployment
 

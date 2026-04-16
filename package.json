@@ -7,9 +7,12 @@
   "license": "UNLICENSED",
   "scripts": {
     "cp:env:dev": "cp .env.example .env.development",
+    "cp:env:test": "cp .env.test.example .env.test",
     "cp:env:prod": "cp .env.example .env.production",
     "dev:up": "docker compose -f docker-compose.dev.yml up --build",
     "dev:down": "docker compose -f docker-compose.dev.yml down",
+    "test:db:up": "docker compose -f docker-compose.test.yml up -d postgres",
+    "test:db:down": "docker compose -f docker-compose.test.yml down -v",
     "prod:up": "docker compose -f docker-compose.prod.yml up --build",
     "prod:down": "docker compose -f docker-compose.prod.yml down",
     "typeorm:dev": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js -d src/database/data-source.ts",
@@ -33,7 +36,7 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "STAGE=test jest --config ./test/jest-e2e.json --runInBand"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
