@@ -1,4 +1,8 @@
-import { Injectable, UnauthorizedException } from "@nestjs/common";
+import {
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import * as bcrypt from "bcrypt";
 import { User } from "src/users/user.entity";
@@ -37,7 +41,7 @@ export class AuthService {
   ): Promise<User | null> {
     const { email, password } = authCredentialDto;
 
-    const user = await this.usersService.findOneByEmail(email);
+    const user = await this.findOneByEmail(email);
 
     if (user && (await bcrypt.compare(password, user.password))) {
       return user;
@@ -47,6 +51,14 @@ export class AuthService {
   }
 
   async findOneByEmail(email: string): Promise<User> {
-    return this.usersService.findOneByEmail(email);
+    try {
+      const user = await this.usersService.findOneByEmail(email);
+      return user;
+    } catch (e) {
+      if (e instanceof NotFoundException) {
+        throw new UnauthorizedException();
+      }
+      throw e;
+    }
   }
 }
