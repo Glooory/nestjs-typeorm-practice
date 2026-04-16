@@ -28,7 +28,7 @@ async function bootstrap() {
     SwaggerModule.createDocument(app, documentConfig);
   SwaggerModule.setup("api", app, documentFactory);
 
-  app.useGlobalPipes(new ValidationPipe({ transform: true }));
+  app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
   app.useGlobalInterceptors(
     new ClassSerializerInterceptor(app.get(Reflector)),
     new ResponseTransformInterceptor(),
