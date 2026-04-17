@@ -34,7 +34,7 @@ function loadTestConfig() {
 }
 
 function quoteIdentifier(identifier: string) {
-  return `"${identifier.replace(/"/g, "\"\"")}"`;
+  return `"${identifier.replace(/"/g, '""')}"`;
 }
 
 async function ensureTestDatabaseExists() {
@@ -56,7 +56,9 @@ async function ensureTestDatabaseExists() {
     );
 
     if (!result.rows[0]?.exists) {
-      await client.query(`CREATE DATABASE ${quoteIdentifier(config.POSTGRES_DB)}`);
+      await client.query(
+        `CREATE DATABASE ${quoteIdentifier(config.POSTGRES_DB)}`,
+      );
     }
   } finally {
     await client.end();
@@ -90,14 +92,14 @@ export async function bootstrapTestApp(): Promise<E2eTestContext> {
 }
 
 export async function clearDatabase(dataSource: DataSource): Promise<void> {
-  const tables = (await dataSource.query(
+  const tables = await dataSource.query(
     `
       SELECT tablename
       FROM pg_tables
       WHERE schemaname = 'public'
         AND tablename <> 'migrations'
     `,
-  )) as Array<{ tablename: string }>;
+  );
 
   if (tables.length < 1) {
     return;

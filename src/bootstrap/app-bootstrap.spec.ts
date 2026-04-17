@@ -77,7 +77,8 @@ describe("app bootstrap helpers", () => {
           if (token === Logger) return logger;
           if (token === Reflector) return new Reflector();
           if (token === RoleGuard) return {};
-          if (token === HttpAdapterHost) return { httpAdapter: { reply: jest.fn() } };
+          if (token === HttpAdapterHost)
+            return { httpAdapter: { reply: jest.fn() } };
           if (token === PinoLogger) {
             throw new Error("PinoLogger should not be resolved");
           }

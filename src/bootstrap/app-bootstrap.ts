@@ -22,7 +22,9 @@ function mergeDirectiveValues(
   extras: string[],
 ): string[] {
   const baseValues = values
-    ? Array.from(values).filter((value): value is string => typeof value === "string")
+    ? Array.from(values).filter(
+        (value): value is string => typeof value === "string",
+      )
     : [];
 
   return Array.from(new Set([...baseValues, ...extras]));
